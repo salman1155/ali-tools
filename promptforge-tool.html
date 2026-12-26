@@ -1,0 +1,504 @@
+<!-- PromptForge AI compact: paste in Blogger Page HTML view -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}button,select,input,textarea{font:inherit}button{cursor:pointer}.pf1e{--p:#070812;--a:#0c0d20;--c:rgba(255,255,255,.045);--b:rgba(255,255,255,.07);--d:rgba(255,255,255,.1);--e:#f2f3ff;--f:#a6a9c9;--g:#767aa3;--h:#7c5cff;--i:#22d3ee;--j:#f472b6;--k:#34d399;--l:#fbbf24;--m:#fb7185;--n:rgba(0,0,0,.32);--o:0 24px 60px rgba(0,0,0,.45);min-height:100vh;color:var(--e);background:var(--p);font-family:"Plus Jakarta Sans",system-ui,sans-serif;background-image:radial-gradient(900px 480px at 12% -8%,rgba(124,92,255,.28),transparent 60%),linear-gradient(180deg,var(--a),var(--p) 340px);}.pf1d{max-width:1240px;margin:0 auto;padding:28px 18px 56px}.pf19{text-align:center;padding:14px 0 24px}.pf19 h1{margin:18px auto 10px;max-width:820px;font-size:clamp(30px,5.4vw,54px);line-height:1.08;font-weight:800}.pf17{background:linear-gradient(92deg,var(--h),var(--i) 55%,var(--j));-webkit-background-clip:text;background-clip:text;color:transparent}.pf19 p{margin:0 auto;max-width:680px;color:var(--f);font-size:clamp(15px,2vw,17.5px);line-height:1.6}.pf18{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start;margin-top:10px}@media(max-width:920px){.pf18{grid-template-columns:minmax(0,1fr)}}.pf15{border:1px solid var(--d);border-radius:22px;background:var(--c);padding:20px;min-width:0}.pf15 h2{margin:0 0 4px;font-size:17px;font-weight:800;display:flex;align-items:center;gap:9px}.pf15 .pf24{margin:0 0 16px;color:var(--g);font-size:13px;line-height:1.5}.pf21{width:26px;height:26px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--h),var(--j))}label.pf20{display:block;font-size:12.5px;font-weight:700;text-transform:uppercase;color:var(--g);margin:16px 0 7px}label.pf20:first-of-type{margin-top:0}.pfc{display:flex;gap:9px}.pfc .pff{flex:1;min-width:0}.pff,.pfa,.pf14{width:100%;min-width:0;min-height:46px;border:1px solid var(--d);border-radius:13px;background:var(--n);color:var(--e);padding:11px 14px;font-size:15px;outline:none}.pf14{min-height:96px;resize:vertical;line-height:1.55}.pff:focus,.pfa:focus,.pf14:focus{border-color:var(--h);}.pff::placeholder,.pf14::placeholder{color:var(--g)}.pfa{padding-right:12px}.pfa option{color:#15163a}.pf1f{min-height:46px;border:0;border-radius:13px;padding:11px 18px;font-weight:700;font-size:14.5px;color:#fff;background:linear-gradient(92deg,var(--h),#5b8cff 55%,var(--i));white-space:nowrap}.pf1f:disabled{opacity:.55;cursor:wait}.pf1{background:var(--b);color:var(--e);border:1px solid var(--d);}.pf8{min-height:40px;padding:8px 14px;font-size:13.5px;border-radius:11px}.pfb{margin-top:10px;font-size:13px;line-height:1.5;color:var(--f);display:none}.pfb.show{display:block}.pfb.ok{color:var(--k)}.pfb.warn{color:var(--l)}.pfb.err{color:var(--m)}.pf13{display:none;gap:14px;margin-top:14px;padding:12px;border:1px solid var(--d);border-radius:16px;background:var(--b)}.pf13.show{display:flex}.pf13 img{width:148px;aspect-ratio:16/9;object-fit:cover;border-radius:11px;flex:none;background:#000}@media(max-width:480px){.pf13{flex-direction:column}.pf13 img{width:100%}}.pf13 h3{margin:2px 0 5px;font-size:15px;line-height:1.4}.pf13 p{margin:0;color:var(--f);font-size:13px;line-height:1.55}.pf16{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;border:1px solid var(--d);font-family:ui-monospace,monospace;font-size:11.5px;color:var(--i)}.pf-2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:520px){.pf-2col{grid-template-columns:minmax(0,1fr)}}.pf7{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.pf26{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--d);background:var(--b);color:var(--f);font-size:13.5px;font-weight:600}.pf26[aria-pressed="true"]{color:#fff;border-color:transparent;background:linear-gradient(92deg,var(--h),var(--i))}.pf3{width:100%;margin-top:20px;min-height:56px;font-size:16.5px;border-radius:16px;white-space:normal;line-height:1.35}.pf9{width:100%;margin-top:10px}.pf5{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.pf0{display:flex;gap:8px;flex-wrap:wrap}.pf11{display:none;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.pf11.show{display:flex}.pf1b{padding:7px 12px;border:1px solid var(--d);border-radius:999px;background:var(--b);font-size:12.5px;font-weight:600;color:var(--f)}.pf1b b{color:var(--e)}.pf1c{display:none;gap:8px;margin:16px 0 14px;padding:5px;border:1px solid var(--d);border-radius:14px;background:var(--n)}.pf1c.show{display:flex}.pf25{flex:1;min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--f);font-weight:700;font-size:14px;padding:9px 6px}.pf25[aria-selected="true"]{color:#fff;background:linear-gradient(92deg,var(--h),#5b8cff)}.pfd{text-align:center;padding:44px 18px 38px;color:var(--f)}.pfd h3{margin:0 0 8px;color:var(--e);font-size:18px}.pfd p{margin:0 auto;max-width:420px;font-size:14px;line-height:1.65}.pf22{display:none;margin:0;padding:18px;border:1px solid var(--d);border-radius:16px;background:var(--n);font-family:ui-monospace,monospace;font-size:13px;line-height:1.72;white-space:pre-wrap;word-break:break-word;max-height:640px;overflow:auto;color:var(--e)}.pf22.show{display:block}.pfe{display:none;grid-template-columns:1fr 1fr;gap:12px}.pfe.show{display:grid}@media(max-width:640px){.pfe{grid-template-columns:1fr}}.pf1a{border:1px solid var(--d);border-radius:16px;background:var(--b);padding:16px;display:flex;flex-direction:column;gap:8px}.pf4{display:flex;justify-content:space-between;align-items:center;gap:8px}.pf6{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:600;color:var(--i)}.pf1a h3{margin:0;font-size:15.5px;line-height:1.42}.pf1a p{margin:0;font-size:13.5px;line-height:1.6;color:var(--f)}.pf1a p b{color:var(--e)}.pf2{align-self:flex-start;padding:5px 11px;border-radius:8px;background:linear-gradient(92deg,rgba(244,114,182,.22),rgba(251,191,36,.2));border:1px solid var(--d);font-size:12px;font-weight:800}.pf1a .pf1f{margin-top:auto;align-self:flex-start}.pf23{display:none}.pf23.show{display:block}.pf10{display:none;width:100%;margin-top:14px}.pf10.show{display:block}@media(max-width:760px){}.pf12{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);z-index:50;padding:12px 20px;border-radius:999px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(92deg,var(--h),var(--i));opacity:0;pointer-events:none;max-width:92vw;text-align:center}.pf12.show{transform:translate(-50%,0);opacity:1}.pfxbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;padding:12px;border:1px solid var(--d);border-radius:16px;background:linear-gradient(92deg,rgba(124,92,255,.16),rgba(34,211,238,.1))}.pfxbar.show{display:flex}.pfxlab{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--f)}.pfxsel{width:auto;min-height:40px;padding:8px 12px;border-radius:11px;font-size:13.5px;font-weight:700}.pfxnote{margin:7px 0 0;color:var(--g);font-size:12.5px;line-height:1.45}.pfxcustom[hidden]{display:none}</style>
+<div class="pf1e" id="pfI1a">
+<style>
+.pfnav{position:sticky;top:0;z-index:999;background:rgba(8,9,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.pfnav-in{max-width:1240px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
+.pfnav-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.pfnav-logo i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,#7c5cff,#22d3ee 60%,#f472b6);color:#fff;font-size:17px;box-shadow:0 8px 24px rgba(124,92,255,.45)}
+.pfnav-logo span{background:linear-gradient(92deg,#a78bfa,#22d3ee,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pfnav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.pfnav-links a{color:#c7c9e8;text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:999px;transition:.18s}
+.pfnav-links a:hover{color:#fff;background:rgba(255,255,255,.09)}
+.pfnav-links a.pfnav-cta{background:linear-gradient(92deg,#7c5cff,#22d3ee);color:#fff}
+.pfnav-burger{display:none;margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 13px;font-size:17px;cursor:pointer}
+@media(max-width:900px){.pfnav-burger{display:block}.pfnav-links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;align-items:stretch;background:#0d0e26;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}.pfnav-links.open{display:flex}.pfnav-links a{padding:11px 14px}}
+.pfpages{max-width:1240px;margin:26px auto 0;display:grid;gap:18px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.pfpage{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:clamp(20px,3.4vw,36px);color:#dfe1f7;line-height:1.75;font-size:15px;scroll-margin-top:84px}
+.pfpage h2{color:#fff;font-size:clamp(22px,3vw,30px);margin:0 0 6px;letter-spacing:-.02em}
+.pfpage h3{color:#fff;font-size:17px;margin:20px 0 6px}
+.pfpage p,.pfpage li{color:#b9bce0}
+.pfpage ul{padding-left:20px}
+.pfpage a{color:#22d3ee}
+.pfpage .pf-upd{color:#8b8eb8;font-size:13px;margin:0 0 14px}
+.pffoot{margin-top:26px;border-top:1px solid rgba(255,255,255,.1);padding:26px 6px 8px;text-align:center;color:#8b8eb8;font-size:13.5px;line-height:2;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.pffoot a{color:#c7c9e8;text-decoration:none;margin:0 8px;font-weight:600}
+.pffoot a:hover{color:#fff}
+html{scroll-behavior:smooth}
+</style>
+
+<nav class="pfnav" aria-label="Main menu"><div class="pfnav-in">
+<a class="pfnav-logo" href="#home"><i>✦</i><span style="color:#fff;-webkit-text-fill-color:#fff">Prompt</span><span>Forge&nbsp;AI</span></a>
+<button class="pfnav-burger" type="button" aria-label="Open menu" onclick="document.getElementById('pfNavLinks').classList.toggle('open')">☰</button>
+<div class="pfnav-links" id="pfNavLinks">
+<a href="#home">Home</a><a href="#tool" class="pfnav-cta">Tool</a><a href="#ideas">Ideas</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#disclaimer">Disclaimer</a>
+</div></div></nav>
+<div class="pf1d"><header class="pf19" id="home"><h1>YouTube link → <span class="pf17">master prompt</span> + multiple ideas</h1><p>Add several YouTube links from one channel — or upload a video picture / channel screenshot — and generate a master prompt that follows the channel overall style, plus 5, 10, 15, 20, 30 or a custom number of ideas.</p></header><div class="pf18" id="tool"><section class="pf15"><h2><span class="pf21">1</span> Reference video</h2><label class="pf20" for="pfI1b">YouTube link</label><div class="pfc"><input class="pff" id="pfI1b" type="url" inputmode="url" autocomplete="off" spellcheck="false"placeholder="https://www.youtube.com/watch?v=…" /><button class="pf1f" id="pfI10" type="button">Fetch</button></div><p class="pfb" id="pfIe" role="status"></p><div class="pf13" id="pfI3"><img id="pfI13" alt="Reference video thumbnail" /><div><h3 id="pfI1">—</h3><p id="pfI0">—</p><span class="pf16" id="pfIa">ID: —</span></div></div><label class="pf20" for="pfI14">Video title</label><input class="pff" id="pfI14" type="text" autocomplete="off"placeholder="Auto-filled after Fetch — or type manually" /><label class="pf20" for="pfI16">Description / notes <span style="text-transform:none;font-weight:500">(optional)</span></label><textarea class="pf14" id="pfI16" placeholder="Paste the description, or 2–3 lines: what happens, who/what is shown, the main twist…"></textarea><h2 style="margin-top:24px"><span class="pf21">2</span> Your style</h2><div class="pf-2col"><div><label class="pf20" for="pfIb">Format</label><select class="pfa" id="pfIb"><option value="short">Short 9:16 · 30–60s</option><option value="short90">Short 9:16 · 60–90s</option><option value="long">Long 16:9 · 8–12 min</option><option value="doc">Documentary 16:9 · 12–20 min</option><option value="explainer">Explainer 16:9 · 5–8 min</option></select></div><div><label class="pf20" for="pfI17">Script language</label><select class="pfa" id="pfI17"><option>English</option><option>Roman Urdu</option><option>Urdu</option><option>Hindi</option><option>Roman Hindi</option><option>Arabic</option><option>Spanish</option></select></div><div><label class="pf20" for="pfI19">Tone</label><select class="pfa" id="pfI19"><option>Viral &amp; energetic</option><option>Cinematic &amp; dramatic</option><option>Educational &amp; clear</option><option>Emotional &amp; heartfelt</option><option>Funny &amp; entertaining</option><option>Luxury &amp; premium</option><option>Dark &amp; mysterious</option></select></div><div><label class="pf20" for="pfI4">Audience</label><select class="pfa" id="pfI4"><option>Global English</option><option>USA / UK</option><option>Pakistan / India</option><option>Beginners</option><option>Kids &amp; family</option><option>Professionals</option></select></div><div><label class="pf20" for="pfXIdeaCount">Number of ideas</label><select class="pfa" id="pfXIdeaCount"><option value="5">5 ideas</option><option value="10" selected>10 ideas</option><option value="15">15 ideas</option><option value="20">20 ideas</option><option value="30">30 ideas</option><option value="custom">Custom number…</option></select><p class="pfxnote">Choose from the dropdown or write your own number.</p></div><div class="pfxcustom" id="pfXCustomWrap" hidden><label class="pf20" for="pfXIdeaCustom">Custom ideas count</label><input class="pff" id="pfXIdeaCustom" type="number" min="1" max="100" step="1" value="12" inputmode="numeric" placeholder="e.g. 12" /><p class="pfxnote">Write any number from 1 to 100.</p></div></div><label class="pf20">Include</label><div class="pf7" id="pfI9"><button class="pf26" type="button" data-inc="script" aria-pressed="true">Script</button><button class="pf26" type="button" data-inc="scenes" aria-pressed="true">Scenes</button><button class="pf26" type="button" data-inc="thumb" aria-pressed="true">Thumbnail</button><button class="pf26" type="button" data-inc="seo" aria-pressed="true">Titles + tags</button><button class="pf26" type="button" data-inc="negative" aria-pressed="true">Negative</button></div><button class="pf1f pf3" id="pfI6" type="button">✦ Generate prompt + 10 ideas</button><button class="pf1f pf1 pf9" id="pfIc" type="button">Try a sample topic</button></section><section class="pf15"><div class="pf5"><div><h2><span class="pf21">3</span> Prompt pack</h2><p class="pf24" style="margin-bottom:0">Paste into your AI video tool.</p></div><div class="pf0"><button class="pf1f pf1 pf8" id="pfI8" type="button" disabled>Copy all</button><select class="pfa pfxsel" id="pfXPackFormat" aria-label="Download full prompt pack format" disabled><option value="pdf">PDF</option><option value="doc">Word (.doc)</option><option value="txt" selected>Notepad (.txt)</option></select><button class="pf1f pf8" id="pfI5" type="button" disabled>Download</button></div></div><div class="pf11" id="pfI12"></div><div class="pf1c" id="pfI18" role="tablist"><button class="pf25" type="button" role="tab" data-tab="prompt" aria-selected="true">Master prompt</button><button class="pf25" type="button" role="tab" data-tab="ideas" aria-selected="false" id="pfXIdeasTab">10 ideas</button><button class="pf25" type="button" role="tab" data-tab="seo" aria-selected="false">SEO pack</button></div><div class="pfd" id="pfIf"><h3>Your prompt will appear here</h3><p>Paste a YouTube link and press <b>Fetch</b>, or type a title manually. A short description makes the prompt sharper.</p></div><div class="pfxbar" id="pfXPromptActions" aria-label="Master prompt copy and download options"><span class="pfxlab">Master prompt</span><button class="pf1f pf1 pf8" type="button" data-copy-section="prompt" disabled>Copy master prompt</button><button class="pf1f pf1 pf8" type="button" data-download-section="prompt" data-format="pdf" disabled>Download PDF</button><button class="pf1f pf1 pf8" type="button" data-download-section="prompt" data-format="doc" disabled>Word (.doc)</button><button class="pf1f pf1 pf8" type="button" data-download-section="prompt" data-format="txt" disabled>Notepad (.txt)</button></div><pre class="pf22" id="pfI2"></pre><div class="pfxbar" id="pfXIdeasActions" aria-label="All ideas copy and download options"><span class="pfxlab">All ideas</span><button class="pf1f pf1 pf8" type="button" data-copy-section="ideas" disabled>Copy all ideas</button><button class="pf1f pf1 pf8" type="button" data-download-section="ideas" data-format="pdf" disabled>Download PDF</button><button class="pf1f pf1 pf8" type="button" data-download-section="ideas" data-format="doc" disabled>Word (.doc)</button><button class="pf1f pf1 pf8" type="button" data-download-section="ideas" data-format="txt" disabled>Notepad (.txt)</button></div><div class="pfe" id="pfI7"><span id="ideas"></span></div><pre class="pf22 pf23" id="pfId"></pre><button class="pf1f pf1 pf10" id="pfI11" type="button">↻ Regenerate — fresh angles</button></section></div>
+<div class="pfpages">
+<section class="pfpage" id="about"><h2>About PromptForge AI</h2><p class="pf-upd">Last updated: 26 December 2026</p>
+<p>PromptForge AI is a free online tool for video creators. Paste any YouTube video link and the tool helps you understand that video's style, then generates a ready-to-use <strong>master prompt</strong> for creating your own original video in a similar style — plus 5, 10, 15, 20, 30 or a custom number of fresh video ideas in the same niche.</p>
+<h3>What the tool gives you</h3><ul><li>Hook options and a voiceover script outline</li><li>Scene-by-scene visual prompts for AI video generators</li><li>Thumbnail direction, titles, hashtags and an SEO pack</li><li>Copy-all and download options in PDF, Word (.doc) and Notepad (.txt)</li></ul>
+<p>The tool runs entirely in your browser. No account, no API key and no upload of your files is required. PromptForge AI is built to help creators plan original content faster — always create your own videos and never copy another creator's footage, script or title word-for-word.</p></section>
+
+<section class="pfpage" id="contact"><h2>Contact Us</h2><p class="pf-upd">Last updated: 26 December 2026</p>
+<p>Questions, feedback, bug reports or business enquiries — we would love to hear from you.</p>
+<p><strong>Email:</strong> <a href="mailto:salman.ali1155@gmail.com">salman.ali1155@gmail.com</a></p>
+<p>We usually reply within 2–3 business days. For copyright concerns, please see our DMCA / Copyright section below and include the details requested there so we can act quickly.</p></section>
+
+<section class="pfpage" id="privacy"><h2>Privacy Policy</h2><p class="pf-upd">Last updated: 26 December 2026</p>
+<p>This Privacy Policy explains what information PromptForge AI collects and how it is used when you visit this website.</p>
+<h3>Information we collect</h3><p>The tool works in your browser. The YouTube links, titles and notes you type are processed locally on your device and are not sent to or stored on our servers. Like most websites, our hosting and advertising partners may automatically collect standard log data such as your IP address, browser type, device information, pages visited and the time of your visit.</p>
+<h3>Cookies and advertising</h3><p>We may use cookies to improve your experience and to serve advertising, including through Google AdSense. Google and its partners use cookies (including the DoubleClick cookie) to serve ads based on your visits to this and other websites. You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>, and learn how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">Google's partner sites policy</a>.</p>
+<h3>Third-party services</h3><p>When you use the Fetch feature, your browser may contact YouTube/Google services to retrieve a video's public title, author and thumbnail. Those services have their own privacy policies. We are not responsible for the content or privacy practices of external websites linked from this site.</p>
+<h3>Children's privacy</h3><p>This website is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+<h3>Your choices</h3><p>You can disable cookies in your browser settings at any time; the core tool will continue to work. For any privacy question, contact us at <a href="mailto:salman.ali1155@gmail.com">salman.ali1155@gmail.com</a>.</p>
+<h3>Changes to this policy</h3><p>We may update this Privacy Policy from time to time. Changes will be posted on this page with a revised date.</p></section>
+
+<section class="pfpage" id="terms"><h2>Terms of Service</h2><p class="pf-upd">Last updated: 26 December 2026</p>
+<p>By using PromptForge AI you agree to these Terms of Service.</p>
+<h3>Use of the tool</h3><ul><li>The tool is provided free of charge for personal and commercial content planning.</li><li>You are responsible for the content you create with the generated prompts and ideas.</li><li>You must not use the tool to copy, infringe or misrepresent another creator's work, or for any unlawful purpose.</li><li>You must not attempt to disrupt, overload or reverse-engineer this website.</li></ul>
+<h3>Generated content</h3><p>Prompts and ideas are generated automatically from the information you provide. We do not guarantee that generated content is unique, accurate, or suitable for any particular platform. Always review output before publishing, and label AI-generated content where the platform requires it.</p>
+<h3>Intellectual property</h3><p>The PromptForge AI name, design and website content belong to their owner. You own the original videos and content you create using the tool's output.</p>
+<h3>Limitation of liability</h3><p>The tool is provided "as is" without warranties of any kind. We are not liable for any loss arising from your use of the tool or reliance on generated content.</p>
+<h3>Changes</h3><p>We may modify these terms at any time by updating this page. Continued use of the site means you accept the updated terms.</p></section>
+
+<section class="pfpage" id="disclaimer"><h2>Disclaimer</h2><p class="pf-upd">Last updated: 26 December 2026</p>
+<p>The prompts, ideas and information provided by PromptForge AI are for general creative and educational purposes only. They are not professional, legal or financial advice.</p>
+<p>We make no guarantee that any video created using this tool will achieve views, subscribers, monetisation or income. Results depend on your content quality, consistency and platform policies, which change over time.</p>
+<p>Reference videos are used for style and structure inspiration only. PromptForge AI is not affiliated with, endorsed by, or connected to YouTube or Google. All trademarks belong to their respective owners.</p></section>
+
+<section class="pfpage" id="dmca"><h2>DMCA / Copyright Policy</h2><p class="pf-upd">Last updated: 26 December 2026</p>
+<p>We respect the intellectual property rights of others and expect our users to do the same. PromptForge AI does not host, store or distribute any video files; it only processes links and text that users provide, locally in their own browser.</p>
+<p>If you believe content on this website infringes your copyright, please email <a href="mailto:salman.ali1155@gmail.com">salman.ali1155@gmail.com</a> with: (1) identification of the copyrighted work, (2) the URL of the allegedly infringing material, (3) your contact information, and (4) a statement that you have a good-faith belief the use is not authorised. We will review and respond promptly, and remove infringing material where appropriate.</p></section>
+</div>
+<footer class="pffoot">
+<div><a href="#home">Home</a><a href="#tool">Tool</a><a href="#ideas">Ideas</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#disclaimer">Disclaimer</a><a href="#dmca">DMCA</a></div>
+<div>© 2026 PromptForge AI. All rights reserved. Not affiliated with YouTube or Google.</div>
+</footer>
+</div><div class="pf12" id="pfI15" role="status"></div></div>
+<script>(function(){var i=function(e){return document.getElementById(e)},m=function(e){return document.querySelectorAll(e)},d=i("pfI1b"),h=i("pfI14"),y=i("pfI16"),T=i("pfIe"),c={videoId:"",author:"",seed:1,ideaCount:10,prompt:"",ideas:[],seo:"",topic:""};function g(e){var o=i("pfI15");o.textContent=e,o.classList.add("show"),clearTimeout(o._h),o._h=setTimeout(function(){o.classList.remove("show")},2600)}function f(e,o){T.textContent=e,T.className="pfb show "+(o||"")}function E(e){if(!e)return"";var o=String(e).trim();if(/^[A-Za-z0-9_-]{11}$/.test(o))return o;var n=[/[?&]v=([A-Za-z0-9_-]{11})/,/youtu\.be\/([A-Za-z0-9_-]{11})/,/\/(?:shorts|live|embed|v|clip)\/([A-Za-z0-9_-]{11})/];for(var t=0;t<n.length;t++){var a=o.match(n[t]);if(a)return a[1]}return""}function v(e,o,n){i("pfI13").src="https://i.ytimg.com/vi/"+e+"/hqdefault.jpg",i("pfI1").textContent=o||"Type the title below",i("pfI0").textContent=n?"by "+n:"Thumbnail from video ID",i("pfIa").textContent="ID: "+e,i("pfI3").classList.add("show")}function N(e,o){return new Promise(function(n,t){var a="AbortController"in window?new AbortController:null,r=setTimeout(function(){if(a)a.abort();t(Error("t"))},o);fetch(e,a?{signal:a.signal}:void 0).then(function(s){if(clearTimeout(r),!s.ok)throw Error(s.status);return s.json()}).then(n).catch(function(s){clearTimeout(r),t(s)})})}function b(){var e=E(d.value);if(!e){f("Not a YouTube link. Paste a watch/Shorts/youtu.be URL or type the title.","err"),d.focus();return}c.videoId=e,v(e,"","");var o=i("pfI10");o.disabled=!0,o.textContent="Fetching…",f("Fetching…","");var n="https://www.youtube.com/watch?v="+e;N("https://www.youtube.com/oembed?url="+encodeURIComponent(n)+"&format=json",6000).then(function(t){if(!t||!t.title)throw Error("e");h.value=t.title,c.author=t.author_name||"",v(e,t.title,c.author),f("✓ Fetched. Add a short description, then Generate.","ok")}).catch(function(){if(v(e,h.value.trim(),""),f("Thumbnail loaded; title fetch blocked (CORS). Type title + short description below.","warn"),!h.value.trim())h.focus()}).then(function(){o.disabled=!1,o.textContent="Fetch"})}i("pfI10").onclick=b,d.onkeydown=function(e){if(e.key==="Enter")e.preventDefault(),b()},d.onpaste=function(){setTimeout(function(){if(E(d.value))b()},60)};var R=[["Wildlife & Animals","lion tiger elephant animal wildlife hunt predator snake crocodile shark bear wolf buffalo giraffe leopard cheetah safari jungle dog cat","photorealistic wildlife cinematography, golden-hour light, 8K detail","cinematic drums, natural ambience, silence before the climax","wild animal"],["Football & Sports","football soccer goal ronaldo messi match league striker penalty stadium player cricket tennis boxing","sports broadcast look, floodlights, slow-motion replays","crowd roar, commentator energy, bass hits","player"],["Quotes & Motivation","quote motivation success mindset discipline habit wisdom stoic inspirational dream","cinematic portrait light, moody gradient, quote typography, slow zoom","soft piano and strings, calm voiceover","speaker"],["Amazing Facts","fact facts amazing science space earth body brain history mystery secret","bright curiosity visuals, macro detail, fast cuts","curious pluck melody, pop effects","subject"],["Kitchen & Food","recipe kitchen cooking food chef delicious meal cake chicken pasta air fryer gadget restaurant","overhead food shots, steam/sizzle close-ups, vibrant colours","sizzling ASMR, upbeat acoustic music","dish"],["Fitness & Health","fitness workout exercise gym muscle weight loss fat abs diet protein yoga strength health","high-energy gym light, before/after splits, form close-ups","driving workout beat, motivational voice","athlete"],["Business & Money","business money entrepreneur startup marketing income millionaire stock crypto forex trading shopify amazon","premium office visuals, animated charts, gold/navy palette","confident corporate beat","entrepreneur"],["Tech & AI","ai artificial intelligence chatgpt tool app software phone gadget tech robot editor prompt","sleek dark UI, glowing highlights, smooth zooms","modern electronic track, UI clicks","tool"]],H=["General Viral Content","","clean cinematic visuals, vibrant natural grade, smooth camera moves","trending music, clear voiceover, whoosh transitions","main subject"];function P(e){var o=" "+e.toLowerCase()+" ",n=H,t=0;return R.forEach(function(a){var r=0;if(a[1].split(" ").forEach(function(s){if(o.indexOf(s)>-1)r+=s.length>4?2:1}),r>t)t=r,n=a}),n}var M="the a an and or of to in on for with vs is are was were this that you your my our it at by from as be how what why when who will can do does not full video official hd 4k new best top watch part".split(" ");function F(e){var o=e.replace(/[#@][\w]+/g," ").replace(/\([^)]*\)|\[[^\]]*\]/g," "),n=o.split(/[|\-–—:·•]/).map(function(r){return r.trim()}).filter(Boolean),t=(n.length?n[0]:o.trim()).replace(/\s+/g," ").replace(/[!?.]+$/,"").trim(),a=t.split(" ");if(a.length>8)t=a.slice(0,8).join(" ");return t||"this topic"}function U(e){var o={},n=[];return e.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).forEach(function(t){if(t.length<3||M.indexOf(t)>-1)return;if(!o[t])n.push(t);o[t]=(o[t]||0)+1}),n.sort(function(t,a){return o[a]-o[t]}),n.slice(0,6)}function k(e){return e?e.charAt(0).toUpperCase()+e.slice(1):e}function S(e){return String(e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function D(e,o){e=e.slice();var n=o*9301+49297;function t(){return n=(n*9301+49297)%233280,n/233280}for(var a=e.length-1;a>0;a--){var r=Math.floor(t()*(a+1)),s=e[a];e[a]=e[r],e[r]=s}return e}var j=[["SEQUEL","Part 2: The Untold Side of {T}","You saw part one… but nobody showed you THIS.","Fresh angle: what happened next, missed detail, Part 3 cliffhanger.","PART 2 \uD83D\uDE31"],["RANKING","Top 5 {T} Moments Ranked (No. 1 Will Shock You)","Number 3 broke the internet — wait for number 1.","Five strongest moments, best last, rank badges on screen.","TOP 5 \uD83D\uDD25"],["MISTAKES","7 Mistakes Everyone Makes With {T}","Stop doing #4 — it's ruining everything.","Wrong way vs right way side by side, one simple fix per mistake.","STOP THIS ✋"],["HIDDEN TRUTH","The Hidden Truth About {T} Nobody Talks About","What they don't want you to know about {t}…","Expose one little-known fact; build curiosity, then deliver the payoff.","HIDDEN TRUTH"],["WHAT IF","What If {T} Went Extreme for 24 Hours?","24 hours. One rule. Zero breaks.","24-hour challenge, timer, rising difficulty, results reveal.","24 HOURS ⏰"],["MYTH VS FACT","{T}: Myth vs Fact — 5 Beliefs Tested","You've believed #2 your whole life. It's false.","Test five popular beliefs on camera; stamp MYTH or FACT each time.","MYTH? FACT?"],["BEGINNER GUIDE","{T} for Beginners: Start to Finish","New here? This is the only guide you need.","Numbered steps for beginners + screenshot recap.","BEGINNER GUIDE"],["BEFORE / AFTER","Before vs After: The {T} Transformation","Same subject. Completely different result.","Split-screen reveal plus the 3 changes that mattered most.","BEFORE → AFTER"],["PRO SECRETS","5 Secrets Pros Use in {T}","Pros never share #5. Until now.","Insider techniques, each shown in under 20 seconds.","PRO SECRETS \uD83E\uDD2B"],["EXTREME","The Most Extreme {T} Ever Caught on Camera","This should not be possible… watch closely.","Most extreme example, slow-motion replays, expert commentary.","EXTREME ⚡"],["VS BATTLE","{K} vs The Challenger: Who Wins?","Two rivals. One winner. You decide.","Head-to-head rounds, live scoreboard, comment-vote ending.","WHO WINS? \uD83C\uDFC6"]];function C(e,o,n){return e.split("{T}").join(o).split("{t}").join(o.toLowerCase()).split("{K}").join(n)}function W(e,o,n,t,a,u){var r=n[0]?k(n[0]):k(o[4]),pool=D(j,t),want=Math.max(1,Math.min(100,parseInt(u,10)||10)),lenses=[["Beginner Angle","Make this version beginner-friendly with simple steps and a screenshot-ready recap."],["Expert Angle","Make this version for advanced viewers with deeper detail and pro techniques."],["Budget Angle","Make this version budget-focused with free/cheap tools and honest costs."],["Emotional Angle","Make this version emotional and story-led with a human moment before the payoff."],["Data Angle","Make this version evidence-led with numbers, comparisons and on-screen proof."],["Challenge Angle","Turn this version into a timed challenge with visible progress and a comment-vote ending."]],out=[];for(var l=0;l<want;l++){var s=pool[l%pool.length],cycle=Math.floor(l/pool.length),lens=cycle?lenses[(cycle-1)%lenses.length]:null;out.push({no:l+1,tag:s[0]+(lens?" · "+lens[0].toUpperCase():""),title:C(s[1],e,r)+(lens?" — "+lens[0]:""),hook:C(s[2],e,r),concept:s[3]+(lens?" "+lens[1]:"")+(window.__pfConceptNote?" "+window.__pfConceptNote:""),thumb:s[4],style:"Style: "+o[0]+" · "+a+(window.__pfStyleNote?" · "+window.__pfStyleNote:"")})}return out}var I={short:["Short / Reel (9:16, 30–60 sec)","45 seconds",6,"every 5–8 seconds"],short90:["Short / Reel (9:16, 60–90 sec)","75 seconds",8,"every 7–10 seconds"],long:["Long video (16:9, 8–12 min)","10 minutes",8,"every 60–90 seconds"],doc:["Documentary (16:9, 12–20 min)","15 minutes",9,"every 90–120 seconds"],explainer:["Faceless explainer (16:9, 5–8 min)","6 minutes",8,"every 45–60 seconds"]};function B(e){var o=I[e.format],n=e.niche,t=[];if(t.push("MASTER PROMPT — "+e.topic.toUpperCase(),"PromptForge AI · Niche: "+n[0]+" · Format: "+o[0],"","ROLE","You are an expert viral video director and AI prompt engineer. Create a complete, original, ready-to-produce video package.","","REFERENCE (style only — do NOT copy footage/script/music/title)",e.refs&&e.refs.length?"- Combined channel references below":"- Reference title: "+e.title),e.refs&&t.push.apply(t,e.refs),e.author)t.push("- Reference channel: "+e.author);if(e.videoId)t.push("- Reference link: https://www.youtube.com/watch?v="+e.videoId);if(t.push("- Core topic: "+e.topic,"- Niche: "+n[0]),e.desc)t.push("- What happens / notes: "+e.desc.replace(/\s+/g," ").slice(0,600));if(e.kw.length)t.push("- Key themes: "+e.kw.join(", "));t.push("- Why it works: 3-second hook, one promise, visual changes "+o[3]+", payoff near the end, comment question.","","MY NEW VIDEO","- Format: "+o[0]+" · Length: "+o[1],"- Script & on-screen text language: "+e.lang,"- Tone: "+e.tone,"- Audience: "+e.audience,"- Originality: same niche/structure/energy — NEW angle and examples.","","HOOK — first 3 seconds (visual + big text)");var a=e.lang==="Roman Urdu"?['"Ruko! '+e.topic+' ke baare mein ye baat aap ko koi nahi batayega…"','"Sirf 3 second mein samajh aa jayega ke '+e.topic.toLowerCase()+' itna viral kyun hai."','"Aakhir mein jo hua, woh dekh kar aap hairaan reh jayenge."']:['"Stop scrolling — nobody tells you this about '+e.topic.toLowerCase()+'."',`"In the next few seconds you'll see why `+e.topic.toLowerCase()+' broke the internet."','"Wait for the ending… what happens last changes everything."'];if(a.forEach(function(p,u){t.push(u+1+". "+p)}),t.push("Mid-action start, no intro, bold claim/question, close-up, captions from frame one."),e.inc.script)t.push("","VOICEOVER SCRIPT (in "+e.lang+", "+e.tone.toLowerCase()+" delivery)","- 0:00–0:03 HOOK: shocking line about "+e.topic.toLowerCase()+" opening a curiosity loop.","- Opening: 1–2 lines — who/what is the "+n[4]+", what is at stake?","- Build-up: raise tension; cut lines adding nothing.","- Payoff at 75–85%: deliver the hook's promise.",'- Ending: closing line + CTA "Follow for Part 2" + comment question.',"- Short sentences, simple words, specifics. Mark [pause]/[emphasis].");if(e.inc.scenes){t.push("","SCENE PROMPTS ("+o[2]+" scenes for your AI video tool)");var r=["HOOK — extreme close-up, mid-action","ESTABLISHING — wide shot","BUILD-UP 1 — "+n[4]+" in motion, tension up","BUILD-UP 2 — complication enters","DETAIL — macro close-up reveal","CLIMAX — biggest moment, slow-mo","PAYOFF — result/reaction","ENDING — hero shot + CTA, loop to hook","BONUS — next-episode teaser"],s=["push-in","aerial pan","tracking","handheld","slow orbit","crash zoom/slow-mo","static","pull-back","whip pan"];for(var l=0;l<o[2];l++)t.push("Scene "+(l+1)+" · "+r[l],"  Visual: "+e.topic+", "+n[2]+", "+e.tone.toLowerCase()+" mood, ultra-detailed, consistent subject, no text/watermark","  Camera: "+s[l]+" · VO: [line] · Text: [3–5 words]");t.push("Lock subject/colours/environment in every prompt; reuse one reference image.")}if(t.push("","VISUAL STYLE","- Look: "+n[2],"- Grade: rich contrast, one accent colour in text/graphics.","- Captions: bold word-by-word, 3–5 words/line, key word highlighted. Margins for "+(e.format.indexOf("short")===0?"9:16 (centre text, avoid top/bottom UI)":"16:9")+".","","AUDIO","- Music/SFX: "+n[3],"- Voice: clear, energetic; music ducked; riser before payoff."),e.inc.thumb)t.push("","THUMBNAIL PROMPT",'"'+e.topic+", one expressive "+n[4]+' filling 70% of frame, shocked expression, bold background, rim light, ultra sharp, no text" — add 2–4 huge words (e.g. "'+e.thumbText+'") heavy font, thick outline. Readable on a phone in 1 second.');if(e.inc.seo)t.push("","TITLES (under 60 chars, keyword first)"),e.titles.forEach(function(p,u){t.push(u+1+". "+p)}),t.push("","DESCRIPTION + HASHTAGS",e.seoDesc,e.hashtags);if(e.inc.negative)t.push("","NEGATIVE PROMPT","blurry, deformed hands/faces, extra limbs, morphing, changing outfit/colours, watermark, logo, text in frame, duplicates, flickering");return t.push("","QUALITY CHECKLIST","[ ] 3-sec hook [ ] Captions [ ] Payoff [ ] Original [ ] AI label [ ] CTA [ ] Thumbnail readable"),t.join(`
+`)}function V(e){var o=e.kw.concat(e.niche[0].toLowerCase().split(" & ")).filter(Boolean),n=o.slice(0,8).map(function(a){return"#"+a.replace(/[^a-z0-9]/g,"")}).join(" ")+" #viral #trending #shorts",t="In this video: "+e.topic+` — full story and the surprising twist. Watch till the end, then comment: what should Part 2 cover?
+
+\uD83D\uDC49 Follow/subscribe for daily `+e.niche[0].toLowerCase()+` videos.
+\uD83D\uDCCC New videos every day — turn on notifications.`;return{desc:t,hashtags:n,text:"SEO PACK — "+e.topic.toUpperCase()+`
+
+TITLE OPTIONS
+`+e.titles.map(function(a,r){return r+1+". "+a}).join(`
+`)+`
+
+DESCRIPTION
+`+t+`
+
+HASHTAGS
+`+n+`
+
+TAGS / KEYWORDS
+`+o.join(", ")+", "+e.topic.toLowerCase()+`
+
+PINNED COMMENT
+"Which moment surprised you most? Best comment gets pinned \uD83D\uDCCC Part 2 drops tomorrow — follow so you don't miss it!"`}}function w(){var e=h.value.trim();if(!e){f('Add a title first — Fetch, type it, or tap sample.',"err"),h.focus();return}var o=y.value.trim(),n=P(e+" "+o),t=F(e),a=U(e+" "+o),r=i("pfIb").value,s={};m("#pfI9 .pf26").forEach(function(u){s[u.dataset.inc]=u.getAttribute("aria-pressed")==="true"});var l={refs:(window.__pfRefs||[]),title:e,desc:o,author:c.author,videoId:c.videoId,niche:n,topic:t,kw:a,format:r,lang:i("pfI17").value,tone:i("pfI19").value,audience:i("pfI4").value,inc:s,titles:[t+" — You Won't Believe the Ending","The Untold Truth About "+t,t+": What Nobody Shows You","I Studied "+t+" — Here's What I Found",t+" Explained in "+(r.indexOf("short")===0?"60 Seconds":"10 Minutes")],thumbText:(a[0]?a[0].toUpperCase():"WATCH THIS")+" \uD83D\uDE31"},p=V(l);l.seoDesc=p.desc,l.hashtags=p.hashtags,c.prompt=B(l),c.ideaCount=XCount(),c.ideas=W(t,n,a,c.seed,I[r][0],c.ideaCount),c.seo=p.text,c.topic=t,Y(l),g("Prompt + "+c.ideas.length+" ideas ready ✦")}function Y(e){i("pfIf").style.display="none",i("pfI18").classList.add("show"),i("pfI11").classList.add("show"),i("pfI2").textContent=c.prompt,i("pfId").textContent=c.seo;var o=i("pfI7");o.innerHTML="",c.ideas.forEach(function(n){var t=document.createElement("article");t.className="pf1a";var a=document.createElement("div");a.className="pf4",a.innerHTML="<span class='pf6'>IDEA "+String(n.no).padStart(2,"0")+" · "+n.tag+"</span>";var r=document.createElement("h3");r.textContent=n.title;var s=document.createElement("p");s.innerHTML="<b>Hook:</b> ",s.appendChild(document.createTextNode("“"+n.hook+"”"));var l=document.createElement("p");l.textContent=n.concept;var p=document.createElement("span");p.className="pf2",p.textContent="Thumbnail: "+n.thumb;var u=document.createElement("button");u.type="button",u.className="pf1f pf1 pf8",u.textContent="Copy idea",u.onclick=function(){L(A(n),"Idea "+n.no+" copied")},[a,r,s,l,p,u].forEach(function(z){t.appendChild(z)}),o.appendChild(t)}),i("pfI12").innerHTML="<span class='pf1b'>Niche <b>"+S(e.niche[0])+"</b></span><span class='pf1b'>Topic <b>"+S(e.topic)+"</b></span><span class='pf1b'>Prompt <b>"+c.prompt.split(/\s+/).length+" words</b></span>"+(window.__pfRefStat?"<span class='pf1b'>References <b>"+window.__pfRefStat+"</b></span>":"")+"<span class='pf1b'>Ideas <b>"+c.ideas.length+"</b></span>",i("pfI12").classList.add("show"),i("pfI8").disabled=!1,i("pfI5").disabled=!1,XEnable(),O("prompt")}function A(e){return"IDEA "+e.no+" ("+e.tag+"): "+e.title+`
+Hook: "`+e.hook+`"
+Concept: `+e.concept+`
+Thumbnail text: `+e.thumb+`
+`+e.style}function x(){return c.prompt+`
+
+`+"=".repeat(60)+`
+"+c.ideas.length+" NEW VIDEO IDEAS IN THE SAME STYLE
+`+"=".repeat(60)+`
+
+`+c.ideas.map(A).join(`
+
+`)+`
+
+`+"=".repeat(60)+`
+`+c.seo+`
+`}function O(e){m(".pf25").forEach(function(o){o.setAttribute("aria-selected",o.dataset.tab===e?"true":"false")}),i("pfI2").classList.toggle("show",e==="prompt"),i("pfXPromptActions").classList.toggle("show",e==="prompt"&&!!c.prompt),i("pfI7").classList.toggle("show",e==="ideas"),i("pfXIdeasActions").classList.toggle("show",e==="ideas"&&!!c.ideas.length),i("pfId").classList.toggle("show",e==="seo")}m(".pf25").forEach(function(e){e.onclick=function(){O(e.dataset.tab)}}),m("#pfI9 .pf26").forEach(function(e){e.onclick=function(){e.setAttribute("aria-pressed",e.getAttribute("aria-pressed")==="true"?"false":"true")}}),i("pfI6").onclick=function(){c.seed=1,w()},i("pfI11").onclick=function(){c.seed++,w()},i("pfIc").onclick=function(){d.value="",c.videoId="",c.author="",i("pfI3").classList.remove("show"),h.value="Lion vs Buffalo | The Wild Hunt Nobody Expected",y.value="A lion pride stalks buffalo at sunrise. One buffalo fights back, the herd protects a calf, twist ending.",f("Sample loaded — replace with your video anytime.","ok"),w()};function L(e,o){function n(){g(o||"Copied ✓")}function t(){var a=document.createElement("textarea");a.value=e,a.style.position="fixed",a.style.opacity="0",document.body.appendChild(a),a.select();try{document.execCommand("copy"),n()}catch(r){g("Copy failed — copy manually")}document.body.removeChild(a)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(e).then(n).catch(t);else t()}function XCount(){var sel=i("pfXIdeaCount"),custom=i("pfXIdeaCustom"),raw=sel&&sel.value==="custom"?(custom?custom.value:""):sel?sel.value:10,n=parseInt(raw,10);if(!isFinite(n))n=10;return Math.max(1,Math.min(100,n))}
+function XSync(){var sel=i("pfXIdeaCount"),wrap=i("pfXCustomWrap"),custom=i("pfXIdeaCustom");if(!sel)return;var isCustom=sel.value==="custom";if(wrap)wrap.hidden=!isCustom;if(isCustom&&custom&&document.activeElement!==custom&&!custom.value)custom.value="12";var n=XCount();c.ideaCount=n;i("pfI6").textContent="✦ Generate prompt + "+n+" ideas";i("pfXIdeasTab").textContent=n+" ideas"}
+function XEnable(){i("pfXPackFormat").disabled=!1;m("[data-copy-section],[data-download-section]").forEach(function(b){b.disabled=!1});i("pfXIdeasTab").textContent=c.ideas.length+" ideas"}
+function XIdeasText(){return c.ideas.length+" NEW VIDEO IDEAS IN THE SAME STYLE\n"+"=".repeat(60)+"\n\n"+c.ideas.map(A).join("\n\n")+"\n"}
+function XSlug(e){return(e||"video").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"video"}
+function XDownloadBlob(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},3000);g("Downloaded "+name)}
+function XWord(title,text){var html="<!doctype html><html><head><meta charset=\"utf-8\"><title>"+S(title)+"</title><style>body{font-family:Calibri,Arial,sans-serif;line-height:1.55;color:#15163a;margin:40px}h1{font-size:22px}pre{white-space:pre-wrap;font-family:Calibri,Arial,sans-serif;font-size:12pt}</style></head><body><h1>"+S(title)+"</h1><pre>"+S(text)+"</pre></body></html>";return new Blob(["\ufeff",html],{type:"application/msword;charset=utf-8"})}
+function XWrap(ctx,text,maxWidth){var lines=[];String(text).replace(/\r/g,"").split("\n").forEach(function(raw){if(!raw){lines.push("");return}var line="";raw.split(/\s+/).forEach(function(word){while(ctx.measureText(word).width>maxWidth&&word.length>1){var cut=word.length;while(cut>1&&ctx.measureText(word.slice(0,cut)).width>maxWidth)cut--;if(line){lines.push(line);line=""}lines.push(word.slice(0,cut));word=word.slice(cut)}var next=line?line+" "+word:word;if(ctx.measureText(next).width<=maxWidth)line=next;else{if(line)lines.push(line);line=word}});lines.push(line)});return lines}
+async function XCanvasPdf(title,text){var W=1000,H=1414,margin=70,lineH=35,maxLines=36,measure=document.createElement("canvas").getContext("2d");measure.font="24px Arial, sans-serif";var lines=XWrap(measure,title+"\n"+"=".repeat(58)+"\n\n"+text,W-margin*2),pages=[];for(var p=0;p<lines.length;p+=maxLines){var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;var ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);ctx.fillStyle="#7c5cff";ctx.fillRect(0,0,W,18);ctx.fillStyle="#15163a";ctx.font="24px Arial, sans-serif";ctx.textBaseline="top";lines.slice(p,p+maxLines).forEach(function(line,idx){ctx.fillText(line,margin,60+idx*lineH)});ctx.fillStyle="#767aa3";ctx.font="18px Arial, sans-serif";ctx.fillText("PromptForge AI · Page "+(pages.length+1),margin,H-46);var blob=await new Promise(function(resolve){canvas.toBlob(resolve,"image/jpeg",0.85)});pages.push({data:new Uint8Array(await blob.arrayBuffer())})}var enc=new TextEncoder(),objs=[],kids=[];pages.forEach(function(page,idx){var pageNo=3+idx*3,contentNo=pageNo+1,imageNo=pageNo+2;kids.push(pageNo+" 0 R");var stream="q 595 0 0 842 0 0 cm /Im"+idx+" Do Q";objs[pageNo]=enc.encode(pageNo+" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im"+idx+" "+imageNo+" 0 R >> >> /Contents "+contentNo+" 0 R >>\nendobj\n");objs[contentNo]=enc.encode(contentNo+" 0 obj\n<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream\nendobj\n");var head=enc.encode(imageNo+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+page.data.length+" >>\nstream\n"),tail=enc.encode("\nendstream\nendobj\n"),all=new Uint8Array(head.length+page.data.length+tail.length);all.set(head);all.set(page.data,head.length);all.set(tail,head.length+page.data.length);objs[imageNo]=all});objs[1]=enc.encode("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");objs[2]=enc.encode("2 0 obj\n<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+pages.length+" >>\nendobj\n");var parts=[enc.encode("%PDF-1.4\n")],offsets=[0],length=parts[0].length,total=2+pages.length*3;for(var n=1;n<=total;n++){offsets[n]=length;parts.push(objs[n]);length+=objs[n].length}var xref="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(var m2=1;m2<=total;m2++)xref+=String(offsets[m2]).padStart(10,"0")+" 00000 n \n";xref+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+length+"\n%%EOF";parts.push(enc.encode(xref));return new Blob(parts,{type:"application/pdf"})}
+
+function XPdfSafe(text){return String(text).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[—–]/g,"-").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/·/g,"-").replace(/✓/g,"OK").replace(/→/g,"->").replace(/[^\x09\x0A\x0D\x20-\x7E]/g,"")}
+function XPdfEscape(text){return text.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")}
+function XTextPdf(title,text){var safe=XPdfSafe(title+"\n"+"=".repeat(58)+"\n\n"+text),measure=document.createElement("canvas").getContext("2d");measure.font="15px Arial, sans-serif";var lines=XWrap(measure,safe,650),perPage=48,pages=[];for(var i=0;i<lines.length;i+=perPage)pages.push(lines.slice(i,i+perPage));if(!pages.length)pages=[[]];var enc=new TextEncoder(),objs=[],kids=[];pages.forEach(function(pageLines,idx){var pageNo=5+idx*2,contentNo=pageNo+1;kids.push(pageNo+" 0 R");var stream="BT 48 790 Td 15 TL\n";pageLines.forEach(function(line,lineIdx){var globalIdx=idx*perPage+lineIdx;stream+=(globalIdx<2?"/F2 13 Tf ":"/F1 11 Tf ")+"("+XPdfEscape(line)+") Tj T*\n"});stream+="ET";objs[pageNo]=enc.encode(pageNo+" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+contentNo+" 0 R >>\nendobj\n");objs[contentNo]=enc.encode(contentNo+" 0 obj\n<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream\nendobj\n")});objs[1]=enc.encode("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");objs[2]=enc.encode("2 0 obj\n<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+pages.length+" >>\nendobj\n");objs[3]=enc.encode("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n");objs[4]=enc.encode("4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n");var parts=[enc.encode("%PDF-1.4\n")],offsets=[0],length=parts[0].length,total=4+pages.length*2;for(var n=1;n<=total;n++){offsets[n]=length;parts.push(objs[n]);length+=objs[n].length}var xref="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(var m=1;m<=total;m++)xref+=String(offsets[m]).padStart(10,"0")+" 00000 n \n";xref+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+length+"\n%%EOF";parts.push(enc.encode(xref));return new Blob(parts,{type:"application/pdf"})}
+async function XPdf(title,text){if(/[\u0590-\u08FF\u0900-\u097F\u4E00-\u9FFF]/.test(title+"\n"+text))return XCanvasPdf(title,text);return XTextPdf(title,text)}
+function XSection(kind){var topic=c.topic||"Video";if(kind==="prompt")return{title:"PromptForge AI — Master Prompt: "+topic,text:c.prompt,base:"promptforge-"+XSlug(topic)+"-master-prompt"};if(kind==="ideas")return{title:"PromptForge AI — "+c.ideas.length+" Video Ideas: "+topic,text:XIdeasText(),base:"promptforge-"+XSlug(topic)+"-"+c.ideas.length+"-ideas"};return{title:"PromptForge AI — Full Prompt Pack: "+topic,text:x(),base:"promptforge-"+XSlug(topic)+"-prompt-pack"}}
+async function XDownload(kind,format){if(!c.prompt)return;var data=XSection(kind),ext=format==="doc"?"doc":format==="pdf"?"pdf":"txt",name=data.base+"."+ext;try{if(format==="pdf"){g("Preparing PDF…");XDownloadBlob(await XPdf(data.title,data.text),name)}else if(format==="doc")XDownloadBlob(XWord(data.title,data.text),name);else XDownloadBlob(new Blob(["\ufeff",data.text],{type:"text/plain;charset=utf-8"}),name)}catch(e){g("Download failed — try Notepad (.txt)")}}
+i("pfI8").onclick=function(){if(c.prompt)L(x(),"Prompt pack copied ✓")};
+i("pfI5").onclick=function(){XDownload("pack",i("pfXPackFormat").value)};
+m("[data-copy-section]").forEach(function(btn){btn.onclick=function(){var kind=btn.dataset.copySection;if(kind==="prompt"&&c.prompt)L(c.prompt,"Master prompt copied ✓");if(kind==="ideas"&&c.ideas.length)L(XIdeasText(),"All "+c.ideas.length+" ideas copied ✓")}});
+m("[data-download-section]").forEach(function(btn){btn.onclick=function(){XDownload(btn.dataset.downloadSection,btn.dataset.format)}});
+i("pfXIdeaCount").onchange=XSync;i("pfXIdeaCustom").oninput=XSync;XSync();
+})();</script>
+<style>
+#pfI3{display:none!important}
+.pfXlisthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.pfXlisthead span{font-size:13px;font-weight:700;color:var(--f,#a6a9c9)}
+.pfXclear{min-height:34px;padding:6px 12px;font-size:12.5px}
+.pfXvlist{display:grid;gap:10px;margin-top:10px}
+.pfXvitem{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--d,rgba(255,255,255,.1));border-radius:16px;background:var(--b,rgba(255,255,255,.07))}
+.pfXvitem img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:#000}
+.pfXvmeta{flex:1;min-width:0;display:grid;gap:5px}
+.pfXvtitle{min-height:40px;padding:8px 11px;font-size:14px;font-weight:600}
+.pfXvsub{font-size:12px;color:var(--g,#767aa3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfXremove{flex:none;width:38px;height:38px;border-radius:11px;border:1px solid var(--d,rgba(255,255,255,.1));background:transparent;color:var(--m,#fb7185);font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+@media(max-width:480px){.pfXvitem img{width:84px}}
+.pfXdrop{border:2px dashed var(--d,rgba(255,255,255,.16));border-radius:16px;padding:20px 16px;text-align:center;cursor:pointer;background:var(--b,rgba(255,255,255,.07));color:var(--f,#a6a9c9)}
+.pfXdrop:hover,.pfXdrop.over{border-color:var(--i,#22d3ee)}
+.pfXdrop b{display:block;color:var(--e,#f2f3ff);font-size:15px;margin-bottom:4px}
+.pfXdrop span{font-size:12.5px;line-height:1.5}
+.pfXimggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}
+.pfXimgitem{position:relative;border:1px solid var(--d,rgba(255,255,255,.1));border-radius:14px;overflow:hidden;background:#000;margin:0}
+.pfXimgitem img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.pfXimgitem figcaption{padding:7px 9px;font-size:11px;line-height:1.45;color:var(--f,#a6a9c9);background:var(--b,rgba(255,255,255,.07));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfXimgitem .pfXremove{position:absolute;top:6px;right:6px;width:30px;height:30px;background:rgba(0,0,0,.62);color:#fff}
+.pfXsw{display:flex;gap:4px;margin-top:5px}.pfXsw i{width:18px;height:12px;border-radius:4px;border:1px solid var(--d,rgba(255,255,255,.2));display:block}
+.pfXnote{margin-top:9px;padding:10px 12px;border:1px solid rgba(251,191,36,.4);border-radius:12px;background:rgba(251,191,36,.09);color:var(--f,#a6a9c9);font-size:12.5px;line-height:1.6}
+.pfXnote b{color:var(--l,#fbbf24)}
+.pfX2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.pfX2col{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var urlEl=$("pfI1b"),titleEl=$("pfI14"),descEl=$("pfI16"),statusEl=$("pfIe");
+if(!urlEl||!titleEl||!descEl)return;
+var MAX_VIDEOS=10,MAX_IMAGES=6,videos=[],images=[],lastPrimary="",bypass=false;
+function setStatus(msg,cls){statusEl.textContent=msg;statusEl.className="pfb show "+(cls||"")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function extractAllIds(raw){
+  var ids=[],seen={},s=String(raw||""),m;
+  var re=/(?:[?&]v=|youtu\.be\/|\/(?:shorts|live|embed|v|clip)\/)([A-Za-z0-9_-]{11})/g;
+  while((m=re.exec(s))){if(!seen[m[1]]){seen[m[1]]=1;ids.push(m[1])}}
+  if(!ids.length&&/^[A-Za-z0-9_-]{11}$/.test(s.trim()))ids.push(s.trim());
+  return ids;
+}
+function fetchJson(url,ms){
+  return new Promise(function(resolve,reject){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort();reject(new Error("timeout"))},ms||6000);
+    fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+      clearTimeout(timer);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
+    }).then(resolve).catch(function(e){clearTimeout(timer);reject(e)});
+  });
+}
+/* ---- build UI ---- */
+var listHead=document.createElement("div");listHead.className="pfXlisthead";
+listHead.innerHTML="<span id='pfXVideoCount'>No videos added yet</span>"+
+  "<button class='pf1f pf1 pfXclear' id='pfXClearVideos' type='button' hidden>Clear all</button>";
+var vlist=document.createElement("div");vlist.className="pfXvlist";vlist.id="pfXVideoList";
+statusEl.parentNode.insertBefore(listHead,statusEl.nextSibling);
+listHead.parentNode.insertBefore(vlist,listHead.nextSibling);
+var pic=document.createElement("div");
+pic.innerHTML=
+ "<label class='pf20'>Or upload a picture — video thumbnail / channel screenshot</label>"+
+ "<div class='pfXdrop' id='pfXDrop' role='button' tabindex='0' aria-label='Upload reference pictures'>"+
+ "<b>🖼 Drop pictures here or click to upload</b>"+
+ "<span>Video thumbnail, channel page screenshot, or up to 6 style references (JPG / PNG / WebP)</span></div>"+
+ "<input type='file' id='pfXImgInput' accept='image/*' multiple hidden>"+
+ "<div class='pfXimggrid' id='pfXImgList'></div>"+
+ "<p class='pfXnote'><b>Note:</b> image analysis in the browser is limited — the tool detects colours, size and orientation only. It cannot truly \"see\" the picture; real AI vision would need a backend/API. For now the master prompt is built from your style notes below, so describe the picture clearly.</p>"+
+ "<div class='pfX2col'>"+
+ "<div><label class='pf20' for='pfXImgSubject'>Subject in picture</label>"+
+ "<input class='pff' id='pfXImgSubject' type='text' autocomplete='off' placeholder='e.g. Lion chasing buffalo, shocked face'></div>"+
+ "<div><label class='pf20' for='pfXImgColors'>Colours / look</label>"+
+ "<input class='pff' id='pfXImgColors' type='text' autocomplete='off' placeholder='e.g. Dark jungle, gold + red, high contrast'></div>"+
+ "<div><label class='pf20' for='pfXImgText'>Text style on picture</label>"+
+ "<input class='pff' id='pfXImgText' type='text' autocomplete='off' placeholder='e.g. Huge yellow bold text, red outline'></div>"+
+ "<div><label class='pf20' for='pfXImgNotes'>More style notes</label>"+
+ "<input class='pff' id='pfXImgNotes' type='text' autocomplete='off' placeholder='e.g. Subject on right, logo top-left, arrows'></div>"+
+ "</div>";
+descEl.parentNode.insertBefore(pic,descEl.nextSibling);
+/* ---- update existing texts ---- */
+$("pfI10").textContent="+ Add video";
+var lab=function(id){return document.querySelector("label[for='"+id+"']")};
+if(lab("pfI1b"))lab("pfI1b").textContent="YouTube links — add one by one";
+if(lab("pfI14"))lab("pfI14").textContent="Main topic / channel name (optional override)";
+if(lab("pfI16"))lab("pfI16").textContent="Channel style notes (optional)";
+titleEl.placeholder="e.g. Wild animal hunts — leave empty to use video titles";
+descEl.placeholder="What is this channel about? Recurring subject, hook style, twist/payoff, series format…";
+var h2=document.querySelector("#tool section h2");
+if(h2&&h2.childNodes.length>1)h2.childNodes[1].textContent=" Reference videos & pictures";
+var heroP=document.querySelector("#home p");
+if(heroP)heroP.textContent="Add several YouTube links from one channel — or upload a video picture / channel screenshot — and generate a master prompt that follows the channel's overall style, plus 5, 10, 15, 20, 30 or a custom number of ideas.";
+/* ---- videos list ---- */
+function renderVideos(){
+  var box=$("pfXVideoList");box.innerHTML="";
+  videos.forEach(function(v,idx){
+    var d=document.createElement("div");d.className="pfXvitem";
+    var img=document.createElement("img");img.alt="Reference video "+(idx+1)+" thumbnail";
+    img.src=v.sample?v.thumb:("https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg");
+    var meta=document.createElement("div");meta.className="pfXvmeta";
+    var inp=document.createElement("input");inp.className="pff pfXvtitle";inp.type="text";
+    inp.value=v.title||"";inp.placeholder="Type this video's title (fetch blocked?)";
+    inp.setAttribute("aria-label","Title of reference video "+(idx+1));
+    inp.addEventListener("input",function(){v.title=inp.value});
+    var sub=document.createElement("div");sub.className="pfXvsub";
+    sub.textContent=(idx+1)+". "+(v.author?("by "+v.author+" · "):"")+(v.sample?"Sample reference":"ID: "+v.id);
+    meta.appendChild(inp);meta.appendChild(sub);
+    var rm=document.createElement("button");rm.type="button";rm.className="pfXremove";rm.textContent="×";
+    rm.title="Remove this video";rm.setAttribute("aria-label","Remove reference video "+(idx+1));
+    rm.addEventListener("click",function(){
+      videos.splice(idx,1);renderVideos();
+      setStatus("Video removed. "+videos.length+" reference video(s) left.","");
+    });
+    d.appendChild(img);d.appendChild(meta);d.appendChild(rm);box.appendChild(d);
+  });
+  $("pfXVideoCount").textContent=videos.length?
+    (videos.length+" reference video(s) added — combined channel style will be used"):"No videos added yet";
+  $("pfXClearVideos").hidden=!videos.length;
+}
+$("pfXClearVideos").addEventListener("click",function(){
+  videos=[];renderVideos();setStatus("Reference video list cleared.","");
+});
+function fetchMeta(v){
+  if(v.sample)return Promise.resolve(v);
+  var watch="https://www.youtube.com/watch?v="+v.id;
+  return fetchJson("https://www.youtube.com/oembed?url="+encodeURIComponent(watch)+"&format=json",6000)
+    .then(function(data){
+      if(data&&data.title){v.title=data.title;v.author=data.author_name||""}
+      return v;
+    }).catch(function(){return v}).then(function(){renderVideos();return v});
+}
+function addVideos(ids){
+  var added=[],dup=0;
+  ids.forEach(function(id){
+    if(videos.some(function(v){return v.id===id})){dup++;return}
+    if(videos.length>=MAX_VIDEOS)return;
+    var v={id:id,title:"",author:""};videos.push(v);added.push(v);
+  });
+  renderVideos();
+  if(!added.length){
+    setStatus(dup?"That video is already in the list. Add a different link from the same channel.":
+      "Maximum "+MAX_VIDEOS+" reference videos. Remove one to add another.","warn");
+    return Promise.resolve([]);
+  }
+  setStatus("Added "+added.length+" video(s) — fetching titles…","");
+  return Promise.all(added.map(fetchMeta)).then(function(){
+    var missing=videos.filter(function(v){return !v.title.trim()}).length;
+    setStatus("✓ "+videos.length+" reference video(s) in the list."+
+      (missing?" Title fetch was blocked for "+missing+" — type those titles in the boxes above.":"")+
+      " Add more from the same channel, or hit Generate.",missing?"warn":"ok");
+    return added;
+  });
+}
+function doAdd(){
+  var ids=extractAllIds(urlEl.value);
+  if(!ids.length){setStatus("That doesn't look like a YouTube link. Paste a watch, Shorts or youtu.be URL — or upload a picture below.","err");urlEl.focus();return Promise.resolve([])}
+  urlEl.value="";
+  var btn=$("pfI10");btn.disabled=true;btn.textContent="Adding…";
+  return addVideos(ids).then(function(r){btn.disabled=false;btn.textContent="+ Add video";urlEl.focus();return r});
+}
+/* ---- pictures ---- */
+function renderImages(){
+  var box=$("pfXImgList");box.innerHTML="";
+  images.forEach(function(im,idx){
+    var fig=document.createElement("figure");fig.className="pfXimgitem";
+    var img=document.createElement("img");img.src=im.url;img.alt="Uploaded reference picture "+(idx+1);
+    var rm=document.createElement("button");rm.type="button";rm.className="pfXremove";rm.textContent="×";
+    rm.title="Remove this picture";rm.setAttribute("aria-label","Remove reference picture "+(idx+1));
+    rm.addEventListener("click",function(){
+      if(im.url&&im.url.indexOf("blob:")===0)URL.revokeObjectURL(im.url);
+      images.splice(idx,1);renderImages();
+      setStatus("Picture removed. "+images.length+" picture(s) left.","");
+    });
+    var cap=document.createElement("figcaption");
+    cap.textContent=(idx+1)+". "+im.name+(im.w?(" · "+im.w+"×"+im.h):"");
+    if(im.colors&&im.colors.length){
+      var sw=document.createElement("span");sw.className="pfXsw";
+      im.colors.forEach(function(c){var i=document.createElement("i");i.style.background=c;i.title=c;sw.appendChild(i)});
+      cap.appendChild(sw);
+    }
+    fig.appendChild(img);fig.appendChild(rm);fig.appendChild(cap);box.appendChild(fig);
+  });
+}
+function analyzeImage(im){
+  return new Promise(function(resolve){
+    var img=new Image();
+    img.onload=function(){
+      im.w=img.naturalWidth;im.h=img.naturalHeight;
+      try{
+        var S=64,c=document.createElement("canvas");c.width=S;c.height=S;
+        var ctx=c.getContext("2d");ctx.drawImage(img,0,0,S,S);
+        var data=ctx.getImageData(0,0,S,S).data,buckets={},bright=0,count=0;
+        for(var i=0;i<data.length;i+=16){
+          var r=data[i],g=data[i+1],b=data[i+2];bright+=(r+g+b)/3;count++;
+          var key=[r,g,b].map(function(x){return Math.round(x/32)*32}).join(",");
+          buckets[key]=(buckets[key]||0)+1;
+        }
+        im.brightness=count?Math.round(bright/count):null;
+        im.colors=Object.keys(buckets).sort(function(a,b){return buckets[b]-buckets[a]}).slice(0,5)
+          .map(function(k){return "#"+k.split(",").map(function(x){
+            return Math.min(255,+x).toString(16).padStart(2,"0")}).join("")});
+      }catch(e){im.colors=[]}
+      renderImages();resolve(im);
+    };
+    img.onerror=function(){renderImages();resolve(im)};
+    img.src=im.url;
+  });
+}
+function addImages(files){
+  var list=Array.prototype.slice.call(files||[]).filter(function(f){return f.type&&f.type.indexOf("image/")===0});
+  if(!list.length){setStatus("Please choose image files (JPG, PNG or WebP).","err");return Promise.resolve([])}
+  var added=[];
+  list.forEach(function(f){
+    if(images.length>=MAX_IMAGES)return;
+    if(f.size>12*1024*1024){setStatus("\""+f.name+"\" is over 12 MB and was skipped.","warn");return}
+    var im={name:f.name,url:URL.createObjectURL(f),w:0,h:0,colors:[]};
+    images.push(im);added.push(im);
+  });
+  renderImages();
+  if(added.length)setStatus("✓ "+images.length+" picture(s) uploaded. Now write the style notes below — subject, colours, text style — because browser image analysis is limited.","ok");
+  return Promise.all(added.map(analyzeImage));
+}
+(function(){
+  var drop=$("pfXDrop"),input=$("pfXImgInput");
+  drop.addEventListener("click",function(){input.click()});
+  drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+  input.addEventListener("change",function(){addImages(input.files);input.value=""});
+  ["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+  drop.addEventListener("drop",function(e){addImages(e.dataTransfer.files)});
+})();
+/* ---- combined style sync into the original generator ---- */
+var STOP="the a an and or of to in on for with vs is are this that you your my our it at by from as be how what why when who will can do does not no yes full video official hd 4k new latest best top watch part episode".split(" ");
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function commonWords(titles){
+  var freq={},order=[];
+  titles.join(" ").toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).forEach(function(w){
+    if(w.length<3||STOP.indexOf(w)>-1)return;
+    if(!freq[w])order.push(w);freq[w]=(freq[w]||0)+1;
+  });
+  order.sort(function(a,b){return freq[b]-freq[a]});
+  return order.filter(function(w){
+    return titles.filter(function(t){return t.toLowerCase().indexOf(w)>-1}).length>=2}).slice(0,4);
+}
+function titlePatterns(titles){
+  var n=titles.length||1,pats=[];
+  var has=function(re){return titles.filter(function(t){return re.test(t)}).length};
+  var avg=Math.round(titles.reduce(function(a,t){return a+t.split(/\s+/).length},0)/n);
+  pats.push("Average title length: about "+avg+" words");
+  if(has(/\d/)>=Math.ceil(n/2))pats.push("Numbers/rankings in most titles (Top 5, Part 2, 24 Hours style)");
+  if(has(/[|:\-–—]/)>=Math.ceil(n/2))pats.push("Two-part titles with a separator (|, :, -) — topic first, twist second");
+  if(has(/[!?]/)>=Math.ceil(n/2))pats.push("Curiosity punctuation (! / ?) in most titles");
+  if(has(/\bvs\.?\b|versus/i))pats.push("Versus/battle framing appears in titles");
+  if(has(/\bpart\s*\d/i))pats.push("Series format (Part 1, Part 2…) — plan episodes that continue");
+  return pats;
+}
+function syncRefs(){
+  var titles=videos.map(function(v){return v.title.trim()}).filter(Boolean);
+  var manual=titleEl.value.trim();
+  if(manual&&manual===lastPrimary)manual="";
+  var notes={subject:$("pfXImgSubject").value.trim(),colors:$("pfXImgColors").value.trim(),
+    text:$("pfXImgText").value.trim(),notes:$("pfXImgNotes").value.trim()};
+  if(!titles.length&&!manual&&!notes.subject){
+    setStatus(images.length?
+      "Picture uploaded — now write the subject / style notes below the picture (browser image analysis is limited, so the prompt is built from your notes).":
+      "Add at least one YouTube link with + Add video, upload a picture with style notes, or type a main topic.","err");
+    (images.length?$("pfXImgSubject"):urlEl).focus();
+    return false;
+  }
+  var kw=commonWords(titles);
+  var L=[];
+  if(videos.length){
+    L.push("","REFERENCE VIDEOS — "+videos.length+" video(s), same channel style");
+    videos.forEach(function(v,i){
+      L.push((i+1)+". "+(v.title.trim()||"Untitled reference video")+
+        (v.author?(" — by "+v.author):"")+(v.sample?"":" — https://www.youtube.com/watch?v="+v.id));
+    });
+    var authors=[];videos.forEach(function(v){if(v.author&&authors.indexOf(v.author)<0)authors.push(v.author)});
+    L.push("","CHANNEL STYLE PROFILE (combined from all reference videos)");
+    if(authors.length)L.push("- Channel(s): "+authors.join(", "));
+    if(kw.length)L.push("- Recurring themes/keywords across the videos: "+kw.join(", "));
+    if(titles.length>1)titlePatterns(titles).forEach(function(p){L.push("- Title pattern: "+p)});
+    L.push("- Follow the channel's overall design: same niche, subject type, hook energy, pacing, thumbnail style and series continuity — but every new video must be original, not a copy of any single reference.");
+  }
+  if(images.length){
+    L.push("","VISUAL REFERENCE — "+images.length+" uploaded picture(s): video thumbnail / channel screenshot style");
+    images.forEach(function(im,i){
+      var orient=im.w&&im.h?(im.w>im.h?"landscape":im.w<im.h?"portrait":"square"):"";
+      L.push((i+1)+". "+im.name+(im.w?(" · "+im.w+"×"+im.h+" "+orient):"")+
+        (im.colors&&im.colors.length?(" · detected colours: "+im.colors.join(", ")):"")+
+        (im.brightness!=null?(" · overall "+(im.brightness<90?"dark":im.brightness>170?"bright":"mid-tone")+" image"):""));
+    });
+    if(notes.subject)L.push("- Subject in picture (user notes): "+notes.subject);
+    if(notes.colors)L.push("- Colours / look (user notes): "+notes.colors);
+    if(notes.text)L.push("- Text style on picture (user notes): "+notes.text);
+    if(notes.notes)L.push("- More style notes (user): "+notes.notes);
+    L.push("- Match this visual design in thumbnails and scenes: same colour palette, subject placement, text size/style and branding position, so new videos look like they belong to the same channel.");
+    L.push("- Note: picture details above come from the user's style notes plus basic browser colour detection (limited analysis, no AI vision) — follow the notes for subject, text and composition.");
+  }
+  window.__pfRefs=L;
+  var refsLabel=(videos.length?videos.length+" video(s)":"")+
+    (videos.length&&images.length?" + ":"")+(images.length?images.length+" picture(s)":"");
+  window.__pfRefStat=refsLabel;
+  window.__pfStyleNote=refsLabel?("based on "+refsLabel):"";
+  window.__pfConceptNote=(videos.length>1||images.length)?
+    ("Keep the channel's recurring themes ("+(kw.slice(0,4).join(", ")||"same niche")+
+     "), title/hook pattern"+(images.length?" and picture style (colours, subject, text style from the style notes)":"")+
+     " consistent so it feels like the same channel series."):"";
+  var primary=manual||(titles.length>1&&kw.length?cap(kw.slice(0,3).join(" ")):(titles[0]||notes.subject));
+  titleEl.value=primary;lastPrimary=primary;
+  var marker="\n[PromptForge references]";
+  var base=descEl.value.split(marker)[0].trim();
+  var combined=[titles.join("\n"),notes.subject,notes.colors,notes.text,notes.notes]
+    .filter(Boolean).join("\n");
+  descEl.value=(base?base+"\n":"")+marker+"\n"+combined;
+  return true;
+}
+function handleGenerate(btn){
+  var pending=extractAllIds(urlEl.value).length?doAdd():Promise.resolve([]);
+  return pending.then(function(){
+    if(!syncRefs())return;
+    bypass=true;btn.click();bypass=false;
+  });
+}
+function loadSample(){
+  urlEl.value="";titleEl.value="";lastPrimary="";
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'>"+
+    "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"+
+    "<stop offset='0' stop-color='#1a2f16'/><stop offset='.55' stop-color='#7a4a12'/>"+
+    "<stop offset='1' stop-color='#c22e1f'/></linearGradient></defs>"+
+    "<rect width='1280' height='720' fill='url(#g)'/>"+
+    "<circle cx='980' cy='170' r='105' fill='#ffd23f'/>"+
+    "<text x='60' y='330' font-family='Arial Black,Arial' font-size='118' font-weight='900' fill='#ffe600' stroke='#000' stroke-width='8'>WILD HUNT</text>"+
+    "<text x='64' y='440' font-family='Arial Black,Arial' font-size='72' font-weight='900' fill='#ffffff' stroke='#000' stroke-width='6'>LION vs BUFFALO</text></svg>";
+  var thumb="data:image/svg+xml;utf8,"+encodeURIComponent(svg);
+  videos=[
+    {id:"sample00001",sample:true,thumb:thumb,title:"Lion vs Buffalo | The Wild Hunt Nobody Expected",author:"Wild Kingdom Daily"},
+    {id:"sample00002",sample:true,thumb:thumb,title:"Top 5 Lion Hunts Ranked — No. 1 Will Shock You!",author:"Wild Kingdom Daily"},
+    {id:"sample00003",sample:true,thumb:thumb,title:"Buffalo Fights Back! Part 2 — The Herd Strikes",author:"Wild Kingdom Daily"}];
+  images=[{name:"sample-channel-thumbnail.jpg",url:thumb,w:1280,h:720,brightness:96,
+    colors:["#1a2f16","#7a4a12","#c22e1f","#ffd23f","#ffe600"]}];
+  descEl.value="Wild animal hunt channel. Every video: predator stalks prey at sunrise, prey fights back, herd protects the young, twist ending nobody saw coming.";
+  $("pfXImgSubject").value="Lion chasing buffalo at sunrise, dramatic close-up";
+  $("pfXImgColors").value="Dark jungle green, gold sunlight, red accent, high contrast";
+  $("pfXImgText").value="Huge yellow bold text with black outline, 2-4 words";
+  $("pfXImgNotes").value="Subject on the right, big text on the left, sun top-right";
+  renderVideos();renderImages();
+  setStatus("Sample channel loaded: 3 videos + 1 picture. Replace them with your own links/picture anytime.","ok");
+  handleGenerate($("pfI6"));
+}
+/* ---- intercept original single-link handlers ---- */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(bypass)return;
+  if(t.id==="pfI10"){e.preventDefault();e.stopPropagation();doAdd()}
+  else if(t.id==="pfI6"||t.id==="pfI11"){e.preventDefault();e.stopPropagation();handleGenerate(t)}
+  else if(t.id==="pfIc"){e.preventDefault();e.stopPropagation();loadSample()}
+},true);
+document.addEventListener("keydown",function(e){
+  if(e.target===urlEl&&e.key==="Enter"){e.preventDefault();e.stopPropagation();doAdd()}
+},true);
+document.addEventListener("paste",function(e){
+  if(e.target===urlEl){e.stopPropagation();setTimeout(function(){if(extractAllIds(urlEl.value).length)doAdd()},60)}
+},true);
+renderVideos();renderImages();
+})();
+</script>
