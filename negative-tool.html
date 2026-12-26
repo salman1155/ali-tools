@@ -1,0 +1,402 @@
+<!-- Negative to Photo | Blogger compact | paste in Page > HTML view -->
+<div id="ntp">
+<style>
+#ntp{--bg:#0b0f1a;--card:#141b2e;--card2:#1a2338;--line:#28324e;--txt:#eef2ff;--mut:#9fb0d0;--acc:#f59e0b;--acc2:#fb7185;--ok:#34d399;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--txt);background:radial-gradient(900px 500px at 15% -10%,#3b2a12 0,transparent 55%),radial-gradient(800px 500px at 95% 0,#3a1530 0,transparent 55%),var(--bg);border-radius:22px;padding:26px;box-sizing:border-box;line-height:1.55}
+#ntp *{box-sizing:border-box}
+#ntp h1{font-size:clamp(28px,4.5vw,46px);line-height:1.12;margin:6px 0 10px;letter-spacing:-.02em}
+#ntp h1 .grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#ntp h2{font-size:24px;margin:28px 0 10px}
+#ntp h3{font-size:17px;margin:18px 0 6px}
+#ntp p{color:var(--mut);margin:8px 0}
+#ntp .badge{display:inline-block;background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.4);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+#ntp .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+#ntp .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+#ntp .step b{display:block;font-size:15px}
+#ntp .step span{color:var(--mut);font-size:13.5px}
+#ntp .step .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#111;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+#ntp .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:18px;align-items:start}
+#ntp .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+#ntp .drop{border:2px dashed #3d4a6e;border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;transition:.2s;background:rgba(255,255,255,.02)}
+#ntp .drop:hover,#ntp .drop.over{border-color:var(--acc);background:rgba(245,158,11,.07)}
+#ntp .drop .big{font-size:19px;font-weight:700;color:var(--txt)}
+#ntp .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#ntp .thumb{width:76px;cursor:pointer;border:2px solid transparent;border-radius:12px;overflow:hidden;background:#000;position:relative}
+#ntp .thumb img{width:100%;height:58px;object-fit:cover;display:block;filter:invert(1) hue-rotate(180deg)}
+#ntp .thumb.sel{border-color:var(--acc)}
+#ntp .thumb small{display:block;font-size:10.5px;color:var(--mut);padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ntp .ba{position:relative;border-radius:16px;overflow:hidden;background:#05070d;min-height:280px;display:flex;align-items:center;justify-content:center;margin-top:16px}
+#ntp .ba canvas,#ntp .ba img.orig{max-width:100%;max-height:560px;display:block}
+#ntp .ba .origwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#ntp .ba .tag{position:absolute;top:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;z-index:3}
+#ntp .ba .tag.l{left:10px}#ntp .ba .tag.r{right:10px}
+#ntp .empty{color:var(--mut);text-align:center;padding:50px 20px}
+#ntp label.lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin:13px 0 4px}
+#ntp label.lab output{color:#fcd34d;font-variant-numeric:tabular-nums}
+#ntp input[type=range]{width:100%;accent-color:var(--acc);height:26px;cursor:pointer}
+#ntp select{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+#ntp .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ntp .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#ntp .chip{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-weight:600}
+#ntp .chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#151005;border-color:transparent}
+#ntp .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;width:100%;margin-top:12px}
+#ntp .btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1002}
+#ntp .btn.alt{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+#ntp .btn:disabled{opacity:.45;cursor:not-allowed}
+#ntp .hint{font-size:12.5px;color:var(--mut)}
+#ntp .status{font-size:13.5px;color:var(--ok);min-height:20px;margin-top:8px}
+#ntp .guide{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+#ntp .guide li{color:var(--mut);margin:6px 0}
+#ntp .faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+#ntp .faq summary{cursor:pointer;font-weight:700}
+@media(max-width:860px){#ntp .grid{grid-template-columns:1fr}#ntp .steps{grid-template-columns:1fr 1fr}#ntp{padding:16px}}
+</style>
+
+<span class="badge">🎞️ Free • No sign-up • Photos never leave your browser</span>
+<h1>Old Film Negative to <span class="grad">Positive Photo</span></h1>
+<p>Turn camera film negatives into real colour photos. Photograph or scan the negative strip against a bright white light, upload it here, and this tool inverts it, removes the orange film mask, fixes white balance and lets you fine-tune the result — for one photo or a whole strip in bulk.</p>
+
+<div class="steps">
+  <div class="step"><span class="n">1</span><b>Add negatives</b><span>Upload one or many negative photos/scans.</span></div>
+  <div class="step"><span class="n">2</span><b>Auto convert</b><span>Invert + orange-mask removal + white balance.</span></div>
+  <div class="step"><span class="n">3</span><b>Fine-tune</b><span>Sliders, crop and rotate with live preview.</span></div>
+  <div class="step"><span class="n">4</span><b>Download</b><span>Save JPG or PNG, single or all at once.</span></div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <div class="drop" id="ntpDrop" role="button" tabindex="0" aria-label="Upload negative photos">
+      <div class="big">📷 Drop negative photos here</div>
+      <p>or click to choose — JPG, PNG, WebP • multiple files supported</p>
+      <input type="file" id="ntpFiles" accept="image/*" multiple hidden>
+    </div>
+    <div class="thumbs" id="ntpThumbs"></div>
+
+    <div class="ba" id="ntpBA">
+      <div class="empty" id="ntpEmpty">Your converted photo will appear here.<br><span class="hint">Tip: no negative handy? Click “Try a sample negative”.</span></div>
+      <span class="tag l" id="ntpTagL" hidden>BEFORE</span>
+      <span class="tag r" id="ntpTagR" hidden>AFTER</span>
+      <canvas id="ntpCanvas" hidden></canvas>
+      <div class="origwrap" id="ntpOrigWrap" hidden><img class="orig" id="ntpOrig" alt="Original negative"></div>
+    </div>
+    <label class="lab">Before / After <output id="ntpBAOut">50%</output></label>
+    <input type="range" id="ntpBASlider" min="0" max="100" value="50" aria-label="Before after comparison">
+    <p class="hint">Drag to compare: left side shows the original negative, right side the converted photo. Set to 0% to see only the result.</p>
+    <button class="btn alt" id="ntpSample" type="button">🎞️ Try a sample negative</button>
+    <div class="status" id="ntpStatus" role="status"></div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-top:0">Film type</h3>
+    <div class="chips" id="ntpFilm">
+      <button class="chip on" data-v="color" type="button">Colour negative</button>
+      <button class="chip" data-v="bw" type="button">B&amp;W negative</button>
+      <button class="chip" data-v="slide" type="button">Slide / positive</button>
+    </div>
+
+    <label class="lab">Orange mask removal <output id="oMask">70</output></label>
+    <input type="range" id="sMask" min="0" max="100" value="70">
+    <label class="lab">Auto white balance <output id="oWB">60</output></label>
+    <input type="range" id="sWB" min="0" max="100" value="60">
+    <label class="lab">Brightness <output id="oBri">0</output></label>
+    <input type="range" id="sBri" min="-100" max="100" value="0">
+    <label class="lab">Contrast <output id="oCon">10</output></label>
+    <input type="range" id="sCon" min="-100" max="100" value="10">
+    <label class="lab">Saturation <output id="oSat">15</output></label>
+    <input type="range" id="sSat" min="-100" max="100" value="15">
+    <label class="lab">Warmth (temperature) <output id="oTmp">0</output></label>
+    <input type="range" id="sTmp" min="-100" max="100" value="0">
+    <label class="lab">Tint (green ↔ magenta) <output id="oTint">0</output></label>
+    <input type="range" id="sTint" min="-100" max="100" value="0">
+    <label class="lab">Fade / black point <output id="oFade">0</output></label>
+    <input type="range" id="sFade" min="0" max="100" value="0">
+
+    <h3>Crop &amp; rotate</h3>
+    <div class="chips" id="ntpCrop">
+      <button class="chip on" data-v="orig" type="button">Original</button>
+      <button class="chip" data-v="1:1" type="button">1:1</button>
+      <button class="chip" data-v="4:5" type="button">4:5</button>
+      <button class="chip" data-v="3:2" type="button">3:2</button>
+      <button class="chip" data-v="16:9" type="button">16:9</button>
+      <button class="chip" data-v="9:16" type="button">9:16</button>
+    </div>
+    <div class="row">
+      <button class="btn alt" id="ntpRotL" type="button">⟲ Rotate left</button>
+      <button class="btn alt" id="ntpRotR" type="button">⟳ Rotate right</button>
+    </div>
+    <button class="btn alt" id="ntpFlip" type="button">⇋ Flip horizontal (mirror)</button>
+    <button class="btn alt" id="ntpReset" type="button">↺ Reset adjustments</button>
+
+    <h3>Download</h3>
+    <div class="row">
+      <select id="ntpFormat" aria-label="Download format">
+        <option value="image/jpeg">JPG (smaller)</option>
+        <option value="image/png">PNG (lossless)</option>
+      </select>
+      <select id="ntpQuality" aria-label="JPG quality">
+        <option value="0.92">Quality: High</option>
+        <option value="0.8">Quality: Medium</option>
+        <option value="0.65">Quality: Small file</option>
+      </select>
+    </div>
+    <button class="btn main" id="ntpDlOne" type="button" disabled>⬇ Download this photo</button>
+    <button class="btn main" id="ntpDlAll" type="button" disabled>⬇ Download all (bulk)</button>
+    <p class="hint">The same settings are applied to every image in bulk download. Files are named <i>photo-name-positive.jpg</i>. Everything is processed locally in your browser — nothing is uploaded to a server.</p>
+  </div>
+</div>
+
+<div class="guide">
+  <h2 style="margin-top:0">How to photograph a film negative with your phone</h2>
+  <p>You do not need a scanner. A phone photo of the negative, taken against an even white light, converts very well with this tool:</p>
+  <ol>
+    <li><b>Backlight:</b> Open a plain white screen on a tablet/laptop at full brightness, or use a window with daylight (not direct sun). A light-box app works too.</li>
+    <li><b>Lift the film:</b> Hold the negative strip a few centimetres above the screen so screen pixels do not show through, or lay it on clean glass raised on two books.</li>
+    <li><b>Keep it flat &amp; straight:</b> Curled film causes blur and colour shifts. Tape the edges gently outside the frame area.</li>
+    <li><b>Focus &amp; exposure:</b> Tap the negative to focus, lock exposure if your camera allows, and fill the frame with one photo frame at a time.</li>
+    <li><b>Avoid glare:</b> Turn off room lights and the flash. Shoot straight-on to avoid reflections.</li>
+    <li><b>Upload &amp; convert:</b> Add the shots here, adjust orange-mask removal and white balance until skin tones and whites look natural, then download.</li>
+  </ol>
+  <h3>Why negatives look orange</h3>
+  <p>Colour negative film has an orange base (the “orange mask”) that corrects dye imperfections during printing. Simply inverting the image leaves a strong blue-green cast, so this tool removes the mask with per-channel gains and then balances whites automatically. If faces look too blue, raise <b>Orange mask removal</b>; if they look too orange, lower it. Use <b>Warmth</b> and <b>Tint</b> for the final touch.</p>
+  <h3>Tips for best quality</h3>
+  <ul>
+    <li>Shoot in the highest resolution your phone offers; crop afterwards with the crop ratios.</li>
+    <li>Old, faded negatives often need extra <b>Contrast</b> and <b>Saturation</b>, plus a little <b>Fade / black point</b> to restore deep blacks.</li>
+    <li>For a whole roll shot in one strip photo, crop each frame separately and download one by one.</li>
+    <li>Black-and-white negatives: choose “B&amp;W negative” so no colour cast is introduced.</li>
+    <li>Slides (positives) need no inversion — choose “Slide / positive” to only clean up colour and contrast.</li>
+  </ul>
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is this tool free? Are my photos uploaded?</summary><p>Yes, it is free, and no — conversion happens entirely in your browser using canvas processing. Your family photos never leave your device.</p></details>
+    <details><summary>Can I convert many negatives at once?</summary><p>Yes. Upload multiple files, tune the settings on one, then use “Download all (bulk)” to save every converted photo with the same settings.</p></details>
+    <details><summary>Why do colours still look off?</summary><p>Uneven backlight and auto white balance in the phone photo are the usual causes. Re-shoot against an even white screen, then adjust orange-mask removal, white balance, warmth and tint in small steps.</p></details>
+    <details><summary>JPG or PNG?</summary><p>JPG is best for sharing and printing at high quality. PNG is lossless and better if you plan further editing, but files are much larger.</p></details>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var items=[], cur=-1, rot=0, flip=false, film="color", crop="orig";
+var DEF={sMask:70,sWB:60,sBri:0,sCon:10,sSat:15,sTmp:0,sTint:0,sFade:0};
+var OUT={sMask:"oMask",sWB:"oWB",sBri:"oBri",sCon:"oCon",sSat:"oSat",sTmp:"oTmp",sTint:"oTint",sFade:"oFade"};
+function val(id){return +$(id).value}
+function status(t){$("ntpStatus").textContent=t||""}
+
+function processToCanvas(img, maxDim){
+  var w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+  var sx=0, sy=0, sw=w, sh=h;
+  if(crop!=="orig"){
+    var p=crop.split(":"), ratio=(+p[0])/(+p[1]);
+    if(w/h>ratio){sw=Math.round(h*ratio); sx=Math.round((w-sw)/2);}
+    else{sh=Math.round(w/ratio); sy=Math.round((h-sh)/2);}
+  }
+  var scale=maxDim?Math.min(1,maxDim/Math.max(sw,sh)):1;
+  var dw=Math.max(1,Math.round(sw*scale)), dh=Math.max(1,Math.round(sh*scale));
+  var swap=(rot===90||rot===270);
+  var cv=document.createElement("canvas");
+  cv.width=swap?dh:dw; cv.height=swap?dw:dh;
+  var ctx=cv.getContext("2d",{willReadFrequently:true});
+  ctx.save();
+  ctx.translate(cv.width/2,cv.height/2);
+  ctx.rotate(rot*Math.PI/180);
+  if(flip)ctx.scale(-1,1);
+  ctx.drawImage(img,sx,sy,sw,sh,-dw/2,-dh/2,dw,dh);
+  ctx.restore();
+
+  var data=ctx.getImageData(0,0,cv.width,cv.height), d=data.data, i;
+  var mask=val("sMask")/100, wb=val("sWB")/100;
+  var bri=val("sBri")*2.55, con=Math.max(-100,Math.min(90,val("sCon"))), sat=val("sSat")/100;
+  var tmp=val("sTmp"), tint=val("sTint"), fade=val("sFade")/100;
+  var conF=(259*(con*2.55+255))/(255*(259-con*2.55));
+  var rGain=1+0.85*mask, gGain=1+0.25*mask, bGain=1-0.45*mask;
+  var sr=0,sg=0,sb=0,n=0;
+  for(i=0;i<d.length;i+=4){
+    var r=d[i],g=d[i+1],b=d[i+2];
+    if(film!=="slide"){r=255-r;g=255-g;b=255-b;}
+    if(film==="color"){r*=rGain;g*=gGain;b*=bGain;}
+    if(film==="bw"){var y=0.299*r+0.587*g+0.114*b;r=g=b=y;}
+    d[i]=r;d[i+1]=g;d[i+2]=b;
+    if((i>>2)%37===0){sr+=r;sg+=g;sb+=b;n++;}
+  }
+  var wr=1,wg=1,wbb=1;
+  if(n&&film==="color"&&wb>0){
+    var ar=sr/n,ag=sg/n,ab=sb/n,avg=(ar+ag+ab)/3;
+    if(ar>1)wr=1+(avg/ar-1)*wb;
+    if(ag>1)wg=1+(avg/ag-1)*wb;
+    if(ab>1)wbb=1+(avg/ab-1)*wb;
+    wr=Math.min(2.2,Math.max(.45,wr));wg=Math.min(2.2,Math.max(.45,wg));wbb=Math.min(2.2,Math.max(.45,wbb));
+  }
+  var tR=1+tmp/220, tB=1-tmp/220, tG=1-tint/260, tM=1+tint/520;
+  var black=fade*70, range=255-black;
+  for(i=0;i<d.length;i+=4){
+    var r2=d[i]*wr*tR*tM, g2=d[i+1]*wg*tG, b2=d[i+2]*wbb*tB*tM;
+    r2=(r2-black)*255/range; g2=(g2-black)*255/range; b2=(b2-black)*255/range;
+    r2=conF*(r2-128)+128+bri; g2=conF*(g2-128)+128+bri; b2=conF*(b2-128)+128+bri;
+    if(sat!==0&&film!=="bw"){
+      var lum=0.299*r2+0.587*g2+0.114*b2;
+      r2=lum+(r2-lum)*(1+sat); g2=lum+(g2-lum)*(1+sat); b2=lum+(b2-lum)*(1+sat);
+    }
+    d[i]=r2<0?0:r2>255?255:r2;
+    d[i+1]=g2<0?0:g2>255?255:g2;
+    d[i+2]=b2<0?0:b2>255?255:b2;
+  }
+  ctx.putImageData(data,0,0);
+  return cv;
+}
+
+function render(){
+  if(cur<0)return;
+  var item=items[cur];
+  var cv=processToCanvas(item.img,1400);
+  var out=$("ntpCanvas");
+  out.width=cv.width; out.height=cv.height;
+  out.getContext("2d").drawImage(cv,0,0);
+  out.hidden=false; $("ntpEmpty").hidden=true;
+  $("ntpOrig").src=item.url;
+  $("ntpOrigWrap").hidden=false;
+  $("ntpTagL").hidden=false; $("ntpTagR").hidden=false;
+  layoutBA();
+}
+function layoutBA(){
+  var pct=val("ntpBASlider");
+  $("ntpBAOut").textContent=pct+"%";
+  var wrap=$("ntpOrigWrap"), cv=$("ntpCanvas"), img=$("ntpOrig");
+  if(cv.hidden)return;
+  var r=cv.getBoundingClientRect(), box=$("ntpBA").getBoundingClientRect();
+  img.style.width=r.width+"px"; img.style.height=r.height+"px";
+  img.style.objectFit="cover";
+  var left=(r.left-box.left), top=(r.top-box.top);
+  wrap.style.clipPath="inset("+top+"px "+(box.width-left-r.width*pct/100)+"px "+(box.height-top-r.height)+"px "+left+"px)";
+  $("ntpTagL").style.display=pct>4?"":"none";
+}
+
+function addFiles(files){
+  var imgs=[].filter.call(files,function(f){return /^image\//.test(f.type)});
+  if(!imgs.length){status("Please choose image files (JPG, PNG or WebP).");return;}
+  var pending=imgs.length, firstNew=items.length;
+  imgs.forEach(function(f){
+    var url=URL.createObjectURL(f), img=new Image();
+    img.onload=function(){
+      items.push({name:f.name.replace(/\.[^.]+$/,""),img:img,url:url});
+      if(--pending===0)refreshThumbs(firstNew);
+    };
+    img.onerror=function(){if(--pending===0)refreshThumbs(firstNew);};
+    img.src=url;
+  });
+}
+function refreshThumbs(selectIdx){
+  var box=$("ntpThumbs"); box.innerHTML="";
+  if(typeof selectIdx==="number"&&items[selectIdx])cur=selectIdx;
+  if(items.length&&cur<0)cur=0;
+  items.forEach(function(it,i){
+    var d=document.createElement("div");
+    d.className="thumb"+(i===cur?" sel":"");
+    d.innerHTML='<img alt=""><small></small>';
+    d.querySelector("img").src=it.url;
+    d.querySelector("small").textContent=it.name;
+    d.title=it.name;
+    d.onclick=function(){cur=i;refreshThumbs(i);};
+    box.appendChild(d);
+  });
+  $("ntpDlOne").disabled=!items.length;
+  $("ntpDlAll").disabled=!items.length;
+  if(items.length){render();status(items.length+" negative(s) loaded — converted preview ready.");}
+}
+
+function makeSample(){
+  var c=document.createElement("canvas");c.width=900;c.height=600;
+  var x=c.getContext("2d");
+  var sky=x.createLinearGradient(0,0,0,380);sky.addColorStop(0,"#3a7bd5");sky.addColorStop(1,"#bfe3ff");
+  x.fillStyle=sky;x.fillRect(0,0,900,380);
+  x.fillStyle="#ffd93b";x.beginPath();x.arc(740,110,55,0,7);x.fill();
+  x.fillStyle="#ffffff";[[180,110,60],[250,95,45],[520,80,50]].forEach(function(cl){x.beginPath();x.arc(cl[0],cl[1],cl[2],0,7);x.fill();});
+  x.fillStyle="#5b8c5a";x.beginPath();x.moveTo(0,380);x.lineTo(260,210);x.lineTo(520,380);x.closePath();x.fill();
+  x.fillStyle="#3f6d43";x.beginPath();x.moveTo(330,380);x.lineTo(620,190);x.lineTo(900,380);x.closePath();x.fill();
+  x.fillStyle="#69a84f";x.fillRect(0,380,900,220);
+  x.fillStyle="#c0392b";x.fillRect(120,420,180,120);
+  x.fillStyle="#7b241c";x.beginPath();x.moveTo(100,420);x.lineTo(210,350);x.lineTo(320,420);x.closePath();x.fill();
+  x.fillStyle="#f9e79f";x.fillRect(185,470,50,70);
+  [420,520,640,780].forEach(function(tx){x.fillStyle="#2e7d32";x.beginPath();x.arc(tx,450,42,0,7);x.fill();x.fillStyle="#6d4c41";x.fillRect(tx-7,480,14,60);});
+  x.fillStyle="#e91e63";for(var i=0;i<40;i++){x.beginPath();x.arc(30+((i*97)%850),545+((i*31)%45),6,0,7);x.fill();}
+  var data=x.getImageData(0,0,900,600),d=data.data;
+  for(var i2=0;i2<d.length;i2+=4){
+    d[i2]=255-d[i2];
+    d[i2+1]=(255-d[i2+1])*0.62+70;
+    d[i2+2]=(255-d[i2+2])*0.32+30;
+  }
+  x.putImageData(data,0,0);
+  var f=document.createElement("canvas");f.width=980;f.height=700;
+  var fx=f.getContext("2d");fx.fillStyle="#1a1208";fx.fillRect(0,0,980,700);
+  fx.drawImage(c,40,50);
+  fx.fillStyle="#e8e0cc";
+  for(var s=0;s<12;s++){fx.fillRect(28+s*80,12,44,26);fx.fillRect(28+s*80,662,44,26);}
+  fx.fillStyle="#f5a623";fx.font="bold 22px monospace";fx.fillText("SAMPLE 400  > 12A",40,660);
+  f.toBlob(function(blob){
+    var url=URL.createObjectURL(blob),img=new Image();
+    img.onload=function(){items.push({name:"sample-negative",img:img,url:url});refreshThumbs(items.length-1);};
+    img.src=url;
+  },"image/png");
+}
+
+function downloadItem(item){
+  return new Promise(function(res){
+    var cv=processToCanvas(item.img,0);
+    var fmt=$("ntpFormat").value, ext=fmt==="image/png"?"png":"jpg";
+    cv.toBlob(function(blob){
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download=item.name+"-positive."+ext;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);res();},400);
+    },fmt,+$("ntpQuality").value);
+  });
+}
+$("ntpDlOne").onclick=function(){
+  if(cur<0)return;
+  status("Preparing download…");
+  downloadItem(items[cur]).then(function(){status("Downloaded "+items[cur].name+"-positive.");});
+};
+$("ntpDlAll").onclick=function(){
+  if(!items.length)return;
+  var i=0;status("Downloading "+items.length+" photos…");
+  (function next(){
+    if(i>=items.length){status("All "+items.length+" converted photos downloaded.");return;}
+    downloadItem(items[i++]).then(function(){setTimeout(next,350);});
+  })();
+};
+
+var drop=$("ntpDrop"), fileIn=$("ntpFiles");
+drop.onclick=function(){fileIn.click();};
+drop.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileIn.click();}};
+fileIn.onchange=function(){addFiles(fileIn.files);fileIn.value="";};
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){addFiles(e.dataTransfer.files);});
+$("ntpSample").onclick=makeSample;
+Object.keys(DEF).forEach(function(id){
+  $(id).addEventListener("input",function(){$(OUT[id]).textContent=$(id).value;render();});
+});
+$("ntpBASlider").addEventListener("input",layoutBA);
+window.addEventListener("resize",layoutBA);
+function chips(id,fn){
+  $(id).addEventListener("click",function(e){
+    var b=e.target.closest(".chip");if(!b)return;
+    [].forEach.call($(id).children,function(el){el.classList.toggle("on",el===b)});
+    fn(b.dataset.v);render();
+  });
+}
+chips("ntpFilm",function(v){film=v;});
+chips("ntpCrop",function(v){crop=v;});
+$("ntpRotL").onclick=function(){rot=(rot+270)%360;render();};
+$("ntpRotR").onclick=function(){rot=(rot+90)%360;render();};
+$("ntpFlip").onclick=function(){flip=!flip;render();};
+$("ntpReset").onclick=function(){
+  Object.keys(DEF).forEach(function(id){$(id).value=DEF[id];$(OUT[id]).textContent=DEF[id];});
+  rot=0;flip=false;render();status("Adjustments reset.");
+};
+if(/(^|[#&])sample/.test(location.hash))makeSample();
+})();
+</script>
+</div>
