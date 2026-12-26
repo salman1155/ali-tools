@@ -1,50 +1,63 @@
 <!-- Bulk Image Editor | Blogger compact | paste in Page > HTML view -->
 <div id="bie">
 <style>
-#bie{--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f5f6ff;--mut:#a7aac4;--a:#8b5cf6;--b:#22d3ee;--c:#a3e635;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--txt);background:radial-gradient(900px 500px at 15% -10%,rgba(139,92,246,.45),transparent 60%),radial-gradient(800px 450px at 95% 0,rgba(34,211,238,.32),transparent 55%),linear-gradient(160deg,#0b0b1e,#070812 60%);border-radius:28px;padding:clamp(18px,4vw,44px);box-sizing:border-box;overflow:hidden}
+#bie{--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--txt:#f5f6ff;--mut:#a7aac4;--a:#8b5cf6;--b:#22d3ee;--c:#a3e635;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--txt);background:radial-gradient(900px 500px at 15% -10%,rgba(139,92,246,.45),transparent 60%),radial-gradient(800px 450px at 95% 0,rgba(34,211,238,.32),transparent 55%),linear-gradient(160deg,#0b0b1e,#070812 60%);border-radius:28px;padding:clamp(18px,4vw,44px);box-sizing:border-box;overflow:hidden}
 #bie *{box-sizing:border-box}
 #bie .badge{display:inline-flex;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#d9f99d;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 #bie h1{font-size:clamp(34px,6vw,64px);line-height:.98;margin:16px 0 12px;letter-spacing:-.03em;color:var(--txt)}
 #bie h1 span{background:linear-gradient(90deg,var(--c),var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
-#bie .sub{color:var(--mut);font-size:clamp(15px,2vw,18px);line-height:1.6;max-width:720px;margin:0 0 24px}
-#bie .drop{border:2px dashed rgba(163,230,53,.55);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border-radius:24px;padding:34px 20px;text-align:center;cursor:pointer;transition:.2s}
-#bie .drop:hover,#bie .drop.over{border-color:var(--c);transform:translateY(-2px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#bie .sub{color:var(--mut);font-size:clamp(15px,2vw,18px);line-height:1.6;max-width:760px;margin:0 0 22px}
+#bie .steps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+#bie .steps div{flex:1;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;color:var(--mut);font-size:14px;line-height:1.45}
+#bie .steps b{color:var(--txt);display:block;margin-bottom:3px}
+#bie .drop{border:2px dashed rgba(163,230,53,.55);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border-radius:24px;padding:30px 20px;text-align:center;cursor:pointer;transition:.2s}
+#bie .drop:hover,#bie .drop.over{border-color:var(--c);transform:translateY(-2px)}
 #bie .drop b{font-size:20px}#bie .drop p{color:var(--mut);margin:8px 0 0}
 #bie .btn{border:0;cursor:pointer;border-radius:999px;padding:13px 24px;font-weight:800;font-size:15px;color:#0a0f05;background:linear-gradient(90deg,var(--c),#4ade80);box-shadow:0 10px 30px rgba(163,230,53,.3);transition:.2s}
-#bie .btn:hover{transform:translateY(-2px)}#bie .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#bie .btn:hover{transform:translateY(-2px)}#bie .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 #bie .btn2{background:var(--card);color:var(--txt);border:1px solid var(--line);box-shadow:none}
-#bie .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:24px 0}
-#bie .tool{cursor:pointer;text-align:left;padding:15px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--txt);transition:.2s}
-#bie .tool:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
-#bie .tool.on{background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(34,211,238,.65));border-color:transparent;box-shadow:0 14px 34px rgba(139,92,246,.35)}
-#bie .tool i{font-style:normal;font-size:22px;display:block;margin-bottom:7px}
-#bie .tool b{display:block;font-size:14px}#bie .tool small{color:var(--mut);line-height:1.35;display:block;margin-top:3px}
-#bie .tool.on small{color:#eef2ff}
-#bie .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:18px}
-#bie .panel.on{display:block}
-#bie .panel h3{margin:0 0 14px;font-size:18px;color:var(--txt)}
-#bie .row{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
-#bie label{display:grid;gap:7px;color:var(--mut);font-size:13px;font-weight:700}
-#bie input,#bie select{background:#111228;color:var(--txt);border:1px solid var(--line);border-radius:13px;padding:12px 14px;font-size:15px;outline:none;min-width:130px}
-#bie input:focus,#bie select:focus{border-color:var(--b)}
-#bie input[type=range]{accent-color:var(--c);padding:0;min-width:180px}
-#bie .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+#bie .btn3{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;box-shadow:0 10px 30px rgba(139,92,246,.35)}
+#bie .editor{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:18px;margin-top:22px;align-items:start}
+#bie .stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;position:sticky;top:14px}
+#bie .stage h3,#bie .group h3{margin:0 0 12px;font-size:16px;color:var(--txt)}
+#bie .canvaswrap{background:repeating-conic-gradient(#1b1c33 0 25%,#14152a 0 50%) 0 0/22px 22px;border-radius:16px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+#bie canvas#biePreview{max-width:100%;max-height:560px;width:auto;height:auto;display:block}
+#bie .empty{color:var(--mut);text-align:center;line-height:1.6;padding:40px 10px}
+#bie .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:14px}
+#bie .thumb{background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:var(--mut)}
+#bie .thumb.on{border-color:var(--c)}
+#bie .thumb img{width:100%;height:72px;object-fit:cover;display:block;background:#fff}
+#bie .thumb span{display:block;padding:6px 8px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bie .controls{display:grid;gap:14px}
+#bie .group{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+#bie .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+#bie label{display:grid;gap:6px;color:var(--mut);font-size:12px;font-weight:700;flex:1;min-width:128px}
+#bie label output{color:var(--txt)}
+#bie input,#bie select{background:#111228;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;outline:none;width:100%}
+#bie input[type=range]{accent-color:var(--c);padding:0}
+#bie input[type=color]{height:42px;padding:4px;cursor:pointer}
+#bie .chips{display:flex;flex-wrap:wrap;gap:8px}
+#bie .chip{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px}
+#bie .chip.on{background:linear-gradient(90deg,var(--a),var(--b));border-color:transparent;color:#fff}
+#bie .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 4px}
 #bie .stat{color:var(--mut);font-size:14px}#bie .stat b{color:var(--txt)}
-#bie .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
-#bie .thumb{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-#bie .thumb img{width:100%;height:96px;object-fit:cover;display:block;background:#fff}
-#bie .thumb div{padding:9px;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bie .thumb button{float:right;background:none;border:0;color:#fda4af;cursor:pointer;font-weight:900}
-#bie .msg{margin-top:14px;color:#d9f99d;font-weight:700;min-height:22px}
-#bie .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:28px}
+#bie .msg{margin-top:12px;color:#d9f99d;font-weight:700;min-height:22px;line-height:1.5}
+#bie .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:26px}
 #bie .feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--mut);line-height:1.5;font-size:14px}
 #bie .feat b{color:var(--txt);display:block;margin-bottom:5px}
-@media(max-width:560px){#bie .tools{grid-template-columns:1fr 1fr}#bie input,#bie select{min-width:110px;width:100%}#bie label{flex:1}}
+@media(max-width:900px){#bie .editor{grid-template-columns:1fr}#bie .stage{position:static}}
 </style>
 
 <span class="badge">● 100% Free • Private • No Upload</span>
 <h1>Bulk Image <span>Editor</span></h1>
-<p class="sub">Edit hundreds of images at once — resize, compress, convert, watermark and more. Everything runs safely in your browser. Your images never leave your device.</p>
+<p class="sub">Edit one image first with full editing options, apply the same edit to all images, then download them all. Everything runs safely in your browser — your images never leave your device.</p>
+
+<div class="steps">
+<div><b>1. Add images</b>Choose or drop many JPG, PNG or WebP files.</div>
+<div><b>2. Edit one image</b>Adjust filters, text, border, crop and more on the preview.</div>
+<div><b>3. Apply to All</b>Copy the same edit to every image.</div>
+<div><b>4. Download</b>Download all edited images in one go.</div>
+</div>
 
 <div class="drop" id="bieDrop">
   <b>📸 Drop your images here</b>
@@ -53,162 +66,280 @@
   <input type="file" id="bieFile" accept="image/*" multiple hidden>
 </div>
 
-<div class="tools" id="bieTools"></div>
+<div class="editor">
+  <div class="stage">
+    <h3>Single image preview — edit this one first</h3>
+    <div class="canvaswrap">
+      <div class="empty" id="bieEmpty">No image selected yet.<br>Add images above, then click a thumbnail to edit it here.</div>
+      <canvas id="biePreview" hidden></canvas>
+    </div>
+    <div class="grid" id="bieGrid"></div>
+    <div class="bar">
+      <button class="btn btn3" id="bieApply" disabled>✓ Apply to All Images</button>
+      <button class="btn" id="bieDownload" disabled>⬇ Download All Images</button>
+      <button class="btn btn2" id="bieClear" type="button">Clear all</button>
+    </div>
+    <div class="stat" id="bieStat">No images selected yet.</div>
+    <div class="msg" id="bieMsg"></div>
+  </div>
 
-<div class="panel" data-p="resize"><h3>Bulk Resize</h3><div class="row">
-<label>Width (px)<input id="rW" type="number" value="1200" min="1"></label>
-<label>Height (px)<input id="rH" type="number" placeholder="Auto" min="1"></label>
-<label>Keep ratio<select id="rK"><option value="1">Yes</option><option value="0">No, exact size</option></select></label></div></div>
+  <div class="controls">
+    <div class="group"><h3>🎨 Filter presets</h3>
+      <div class="chips" id="biePresets"></div>
+    </div>
 
-<div class="panel" data-p="compress"><h3>Bulk Compress</h3><div class="row">
-<label>Quality <span id="qV">75%</span><input id="q" type="range" min="10" max="95" value="75"></label>
-<label>Max width (px)<input id="cW" type="number" value="1920" min="100"></label></div></div>
+    <div class="group"><h3>☀️ Adjust</h3><div class="row">
+      <label>Brightness <output id="oBright">100%</output><input id="sBright" type="range" min="0" max="200" value="100"></label>
+      <label>Contrast <output id="oContrast">100%</output><input id="sContrast" type="range" min="0" max="200" value="100"></label>
+      <label>Saturation <output id="oSat">100%</output><input id="sSat" type="range" min="0" max="300" value="100"></label>
+      <label>Hue <output id="oHue">0°</output><input id="sHue" type="range" min="0" max="360" value="0"></label>
+      <label>Blur <output id="oBlur">0px</output><input id="sBlur" type="range" min="0" max="20" value="0"></label>
+      <label>Sharpen <output id="oSharp">0%</output><input id="sSharp" type="range" min="0" max="100" value="0"></label>
+      <label>Grayscale <output id="oGray">0%</output><input id="sGray" type="range" min="0" max="100" value="0"></label>
+      <label>Sepia <output id="oSepia">0%</output><input id="sSepia" type="range" min="0" max="100" value="0"></label>
+      <label>Invert <output id="oInvert">0%</output><input id="sInvert" type="range" min="0" max="100" value="0"></label>
+      <label>Opacity <output id="oOpacity">100%</output><input id="sOpacity" type="range" min="5" max="100" value="100"></label>
+    </div></div>
 
-<div class="panel" data-p="convert"><h3>Bulk Convert</h3><div class="row">
-<label>Convert to<select id="f"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
-<label>Quality <span id="fV">90%</span><input id="fQ" type="range" min="30" max="100" value="90"></label></div></div>
+    <div class="group"><h3>✂️ Crop, resize, rotate &amp; flip</h3><div class="row">
+      <label>Crop ratio<select id="sCrop"><option value="0">Original</option><option value="1">1:1 Square</option><option value="0.8">4:5 Portrait</option><option value="1.7778">16:9 Wide</option><option value="0.5625">9:16 Reel / Story</option><option value="1.5">3:2 Photo</option></select></label>
+      <label>Resize width (px)<input id="sW" type="number" min="1" placeholder="Original"></label>
+      <label>Resize height (px)<input id="sH" type="number" min="1" placeholder="Auto"></label>
+      <label>Rotate<select id="sRotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+    </div><div class="chips" style="margin-top:12px">
+      <button class="chip" id="sFlipH" type="button">↔ Flip horizontal</button>
+      <button class="chip" id="sFlipV" type="button">↕ Flip vertical</button>
+      <button class="chip" id="bieReset" type="button">↺ Reset edits</button>
+    </div></div>
 
-<div class="panel" data-p="watermark"><h3>Bulk Watermark</h3><div class="row">
-<label>Watermark text<input id="wT" value="© YourBrand" style="min-width:200px"></label>
-<label>Position<select id="wP"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option><option value="c">Centre</option></select></label>
-<label>Opacity <span id="wV">55%</span><input id="wO" type="range" min="10" max="100" value="55"></label></div></div>
+    <div class="group"><h3>🖼️ Border, corners &amp; shadow</h3><div class="row">
+      <label>Border width <output id="oBorder">0px</output><input id="sBorder" type="range" min="0" max="60" value="0"></label>
+      <label>Border colour<input id="sBorderColor" type="color" value="#a3e635"></label>
+      <label>Rounded corners <output id="oRadius">0px</output><input id="sRadius" type="range" min="0" max="120" value="0"></label>
+      <label>Shadow <output id="oShadow">0px</output><input id="sShadow" type="range" min="0" max="80" value="0"></label>
+      <label>Shadow colour<input id="sShadowColor" type="color" value="#000000"></label>
+      <label>Background<select id="sBg"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#000000">Black</option></select></label>
+    </div></div>
 
-<div class="panel" data-p="rename"><h3>Bulk Rename</h3><div class="row">
-<label>New name pattern<input id="nP" value="image-{n}" style="min-width:220px"></label>
-<label>Start number<input id="nS" type="number" value="1" min="0"></label></div>
-<p style="color:#a7aac4">Use {n} for number. Example: product-{n} → product-1, product-2…</p></div>
+    <div class="group"><h3>✍️ Text overlay</h3><div class="row">
+      <label style="flex:2">Text<input id="sText" type="text" placeholder="e.g. © YourBrand"></label>
+      <label>Text colour<input id="sTextColor" type="color" value="#ffffff"></label>
+      <label>Text size <output id="oTextSize">48</output><input id="sTextSize" type="range" min="12" max="160" value="48"></label>
+      <label>Position<select id="sTextPos"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option><option value="c">Centre</option></select></label>
+    </div></div>
 
-<div class="panel" data-p="crop"><h3>Bulk Crop (Centre)</h3><div class="row">
-<label>Aspect ratio<select id="cr"><option value="1">1:1 Square</option><option value="0.8">4:5 Portrait</option><option value="1.7778">16:9 Wide</option><option value="0.5625">9:16 Reel / Story</option><option value="1.5">3:2 Photo</option></select></label></div></div>
+    <div class="group"><h3>😀 Sticker / emoji</h3><div class="row">
+      <label>Sticker<select id="sSticker"><option value="">None</option><option>⭐</option><option>❤️</option><option>🔥</option><option>✅</option><option>🎉</option><option>👍</option><option>😍</option><option>💯</option><option>🌿</option><option>🦁</option></select></label>
+      <label>Or type your own<input id="sStickerCustom" type="text" maxlength="4" placeholder="Emoji"></label>
+      <label>Sticker size <output id="oStickerSize">90</output><input id="sStickerSize" type="range" min="24" max="260" value="90"></label>
+      <label>Position<select id="sStickerPos"><option value="tr">Top right</option><option value="tl">Top left</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="c">Centre</option></select></label>
+    </div></div>
 
-<div class="panel" data-p="rotate"><h3>Bulk Rotate / Flip</h3><div class="row">
-<label>Action<select id="ro"><option value="90">Rotate 90°</option><option value="180">Rotate 180°</option><option value="270">Rotate 270°</option><option value="fh">Flip horizontal</option><option value="fv">Flip vertical</option></select></label></div></div>
-
-<div class="panel" data-p="pdf"><h3>Images to PDF</h3><p style="color:#a7aac4;margin:0">All selected images will be combined into one A4 PDF, one image per page, in order.</p></div>
-<div class="panel" data-p="white"><h3>White Background</h3><p style="color:#a7aac4;margin:0">Transparent PNG/WebP images get a clean white background. Output is JPG.</p></div>
-<div class="panel" data-p="meta"><h3>Remove Metadata (EXIF)</h3><p style="color:#a7aac4;margin:0">Re-encodes every image to strip EXIF, GPS location and camera data. Size stays the same.</p></div>
-
-<div class="bar">
-  <button class="btn" id="bieGo" disabled>⚡ Process &amp; Download</button>
-  <button class="btn btn2" id="bieClear" type="button">Clear all</button>
-  <span class="stat" id="bieStat">No images selected yet.</span>
+    <div class="group"><h3>💾 Output</h3><div class="row">
+      <label>Format<select id="sFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+      <label>Quality / compress <output id="oQuality">90%</output><input id="sQuality" type="range" min="10" max="100" value="90"></label>
+      <label style="flex:2">Rename pattern<input id="sRename" type="text" value="edited-{n}"></label>
+    </div>
+    <p style="color:#a7aac4;font-size:13px;line-height:1.5;margin:12px 0 0">Use {n} for the number, e.g. product-{n}. Downloading re-encodes every image, which also removes EXIF/GPS metadata. Rounded corners, shadow and transparency look best as PNG.</p>
+    </div>
+  </div>
 </div>
-<div class="grid" id="bieGrid"></div>
-<div class="msg" id="bieMsg"></div>
 
 <div class="feat">
-<div><b>🔒 Private by design</b>No server upload. Files are processed locally in your browser.</div>
-<div><b>⚡ Truly bulk</b>Select many images and apply one tool to all of them in seconds.</div>
+<div><b>🔒 Private by design</b>No server upload. Files are edited locally in your browser.</div>
+<div><b>🎛️ Edit once, apply to all</b>Perfect one image, then copy the same edit to the whole batch.</div>
 <div><b>🆓 Free, no sign-up</b>No account, no watermark from us, no daily limit.</div>
 </div>
 
 <script>
 (function(){
-var $=function(id){return document.getElementById(id)},files=[],tool='resize';
-var TOOLS=[['resize','↔️','Resize','Change width & height'],['compress','🗜️','Compress','Make files smaller'],['convert','🔄','Convert','JPG · PNG · WebP'],['watermark','💧','Watermark','Add your brand text'],['rename','✏️','Rename','Rename in bulk'],['crop','✂️','Crop','Centre crop ratios'],['rotate','🔃','Rotate / Flip','Turn or mirror'],['pdf','📄','Image to PDF','Combine into one PDF'],['white','⬜','White BG','Clean white background'],['meta','🧹','Remove EXIF','Strip metadata & GPS']];
-var tw=$('bieTools');
-TOOLS.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='tool'+(t[0]==tool?' on':'');b.dataset.t=t[0];
-b.innerHTML='<i>'+t[1]+'</i><b>'+t[2]+'</b><small>'+t[3]+'</small>';
-b.onclick=function(){tool=t[0];tw.querySelectorAll('.tool').forEach(function(x){x.classList.toggle('on',x.dataset.t==tool)});
-document.querySelectorAll('#bie .panel').forEach(function(p){p.classList.toggle('on',p.dataset.p==tool)});upd()};
-tw.appendChild(b)});
-document.querySelector('#bie .panel[data-p=resize]').classList.add('on');
-[['q','qV'],['fQ','fV'],['wO','wV']].forEach(function(p){$(p[0]).oninput=function(){$(p[1]).textContent=this.value+'%'}});
+var $=function(id){return document.getElementById(id)};
+var files=[],sel=0,applied=false,flipH=false,flipV=false,preset='Normal';
+var PRESETS={
+ 'Normal':{bright:100,contrast:100,sat:100,hue:0,gray:0,sepia:0,invert:0},
+ 'Vivid':{bright:105,contrast:115,sat:160,hue:0,gray:0,sepia:0,invert:0},
+ 'Mono':{bright:102,contrast:112,sat:100,hue:0,gray:100,sepia:0,invert:0},
+ 'Vintage':{bright:104,contrast:92,sat:78,hue:0,gray:0,sepia:55,invert:0},
+ 'Cool':{bright:101,contrast:106,sat:112,hue:12,gray:0,sepia:0,invert:0},
+ 'Warm':{bright:106,contrast:104,sat:122,hue:348,gray:0,sepia:24,invert:0},
+ 'Dramatic':{bright:96,contrast:138,sat:118,hue:0,gray:12,sepia:0,invert:0},
+ 'Fade':{bright:112,contrast:82,sat:72,hue:0,gray:0,sepia:14,invert:0},
+ 'Negative':{bright:100,contrast:100,sat:100,hue:0,gray:0,sepia:0,invert:100}
+};
+var pw=$('biePresets');
+Object.keys(PRESETS).forEach(function(name){
+ var b=document.createElement('button');b.type='button';b.className='chip'+(name==preset?' on':'');b.textContent=name;
+ b.onclick=function(){preset=name;var p=PRESETS[name];
+  $('sBright').value=p.bright;$('sContrast').value=p.contrast;$('sSat').value=p.sat;$('sHue').value=p.hue;
+  $('sGray').value=p.gray;$('sSepia').value=p.sepia;$('sInvert').value=p.invert;
+  pw.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.textContent==name)});
+  changed()};
+ pw.appendChild(b)});
+
+function settings(){return{
+ bright:+$('sBright').value,contrast:+$('sContrast').value,sat:+$('sSat').value,hue:+$('sHue').value,
+ blur:+$('sBlur').value,sharp:+$('sSharp').value,gray:+$('sGray').value,sepia:+$('sSepia').value,
+ invert:+$('sInvert').value,opacity:+$('sOpacity').value,crop:+$('sCrop').value,
+ w:+$('sW').value||0,h:+$('sH').value||0,rotate:+$('sRotate').value,flipH:flipH,flipV:flipV,
+ border:+$('sBorder').value,borderColor:$('sBorderColor').value,radius:+$('sRadius').value,
+ shadow:+$('sShadow').value,shadowColor:$('sShadowColor').value,bg:$('sBg').value,
+ text:$('sText').value.trim(),textColor:$('sTextColor').value,textSize:+$('sTextSize').value,textPos:$('sTextPos').value,
+ sticker:($('sStickerCustom').value.trim()||$('sSticker').value),stickerSize:+$('sStickerSize').value,stickerPos:$('sStickerPos').value,
+ format:$('sFormat').value,quality:+$('sQuality').value/100,rename:$('sRename').value||'edited-{n}'}}
+function outputs(){
+ $('oBright').textContent=$('sBright').value+'%';$('oContrast').textContent=$('sContrast').value+'%';
+ $('oSat').textContent=$('sSat').value+'%';$('oHue').textContent=$('sHue').value+'°';
+ $('oBlur').textContent=$('sBlur').value+'px';$('oSharp').textContent=$('sSharp').value+'%';
+ $('oGray').textContent=$('sGray').value+'%';$('oSepia').textContent=$('sSepia').value+'%';
+ $('oInvert').textContent=$('sInvert').value+'%';$('oOpacity').textContent=$('sOpacity').value+'%';
+ $('oBorder').textContent=$('sBorder').value+'px';$('oRadius').textContent=$('sRadius').value+'px';
+ $('oShadow').textContent=$('sShadow').value+'px';$('oTextSize').textContent=$('sTextSize').value;
+ $('oStickerSize').textContent=$('sStickerSize').value;$('oQuality').textContent=$('sQuality').value+'%'}
+function msg(t){$('bieMsg').textContent=t}
+function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function upd(){
+ var s=files.reduce(function(a,x){return a+x.f.size},0);
+ $('bieStat').innerHTML=files.length?'<b>'+files.length+'</b> image(s) • '+fmt(s)+' • Editing image <b>'+(sel+1)+'</b>'+(applied?' • Edit applied to all ✓':''):'No images selected yet.';
+ $('bieApply').disabled=!files.length;
+ $('bieDownload').disabled=!files.length||!applied;
+ $('bieEmpty').hidden=!!files.length;$('biePreview').hidden=!files.length}
+function changed(){outputs();applied=false;upd();preview();
+ if(files.length)msg('Preview updated. Click “Apply to All Images”, then Download.')}
+['sBright','sContrast','sSat','sHue','sBlur','sSharp','sGray','sSepia','sInvert','sOpacity','sCrop','sW','sH','sRotate','sBorder','sBorderColor','sRadius','sShadow','sShadowColor','sBg','sText','sTextColor','sTextSize','sTextPos','sSticker','sStickerCustom','sStickerSize','sStickerPos','sFormat','sQuality','sRename']
+ .forEach(function(id){$(id).addEventListener('input',changed);$(id).addEventListener('change',changed)});
+$('sFlipH').onclick=function(){flipH=!flipH;this.classList.toggle('on',flipH);changed()};
+$('sFlipV').onclick=function(){flipV=!flipV;this.classList.toggle('on',flipV);changed()};
+$('bieReset').onclick=function(){
+ ['sBright','sContrast','sSat','sOpacity'].forEach(function(id){$(id).value=100});
+ ['sHue','sBlur','sSharp','sGray','sSepia','sInvert','sBorder','sRadius','sShadow'].forEach(function(id){$(id).value=0});
+ $('sCrop').value=0;$('sW').value='';$('sH').value='';$('sRotate').value=0;
+ $('sText').value='';$('sSticker').value='';$('sStickerCustom').value='';
+ flipH=flipV=false;$('sFlipH').classList.remove('on');$('sFlipV').classList.remove('on');
+ preset='Normal';pw.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.textContent=='Normal')});
+ changed()};
+
 var drop=$('bieDrop'),inp=$('bieFile');
 drop.onclick=function(){inp.click()};
 ['dragover','dragenter'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
 ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
 drop.addEventListener('drop',function(ev){add(ev.dataTransfer.files)});
 inp.onchange=function(){add(inp.files);inp.value=''};
-function add(list){Array.prototype.forEach.call(list,function(f){if(f.type.indexOf('image/')==0)files.push({f:f,url:URL.createObjectURL(f)})});render()}
-function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
-function render(){var g=$('bieGrid');g.innerHTML='';
-files.forEach(function(x,i){var d=document.createElement('div');d.className='thumb';
-d.innerHTML='<img src="'+x.url+'"><div><button title="Remove">✕</button>'+x.f.name+'<br>'+fmt(x.f.size)+'</div>';
-d.querySelector('button').onclick=function(){URL.revokeObjectURL(x.url);files.splice(i,1);render()};g.appendChild(d)});upd()}
-function upd(){var s=files.reduce(function(a,x){return a+x.f.size},0);
-$('bieStat').innerHTML=files.length?'<b>'+files.length+'</b> image(s) • '+fmt(s)+' • Tool: <b>'+tool+'</b>':'No images selected yet.';
-$('bieGo').disabled=!files.length;
-$('bieGo').textContent=tool=='pdf'?'📄 Create PDF & Download':'⚡ Process & Download All'}
-$('bieClear').onclick=function(){files.forEach(function(x){URL.revokeObjectURL(x.url)});files=[];render();msg('')};
-function msg(t){$('bieMsg').textContent=t}
-function load(f){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=URL.createObjectURL(f)})}
+function add(list){
+ Array.prototype.forEach.call(list,function(f){
+  if(f.type.indexOf('image/')==0)files.push({f:f,url:URL.createObjectURL(f),img:null,editedUrl:null})});
+ if(files.length&&sel>=files.length)sel=0;
+ applied=false;renderThumbs();upd();preview();
+ if(files.length)msg(files.length+' image(s) added. Edit the preview, then Apply to All.')}
+function renderThumbs(){
+ var g=$('bieGrid');g.innerHTML='';
+ files.forEach(function(x,i){
+  var b=document.createElement('button');b.type='button';b.className='thumb'+(i==sel?' on':'');
+  b.innerHTML='<img alt=""><span></span>';
+  b.querySelector('img').src=x.editedUrl||x.url;
+  b.querySelector('span').textContent=(i+1)+'. '+x.f.name;
+  b.onclick=function(){sel=i;renderThumbs();upd();preview()};
+  g.appendChild(b)})}
+$('bieClear').onclick=function(){
+ files.forEach(function(x){URL.revokeObjectURL(x.url);if(x.editedUrl)URL.revokeObjectURL(x.editedUrl)});
+ files=[];sel=0;applied=false;renderThumbs();upd();msg('')};
+function load(x){return new Promise(function(res,rej){
+ if(x.img)return res(x.img);
+ var i=new Image();i.onload=function(){x.img=i;res(i)};i.onerror=rej;i.src=x.url})}
+function roundRect(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function sharpen(ctx,w,h,amount){
+ if(!amount||w<3||h<3)return;
+ var src=ctx.getImageData(0,0,w,h),out=ctx.createImageData(w,h),d=src.data,o=out.data,k=amount/100;
+ for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+  var i=(y*w+x)*4;
+  for(var c=0;c<3;c++){
+   var center=d[i+c],
+    up=d[Math.max(0,y-1)*w*4+x*4+c],down=d[Math.min(h-1,y+1)*w*4+x*4+c],
+    left=d[y*w*4+Math.max(0,x-1)*4+c],right=d[y*w*4+Math.min(w-1,x+1)*4+c];
+   o[i+c]=Math.max(0,Math.min(255,center+k*(4*center-up-down-left-right)))}
+  o[i+3]=d[i+3]}
+ ctx.putImageData(out,0,0)}
+function posXY(pos,W,H,tw,th,pad){
+ var x=pos.indexOf('l')>-1?pad:pos=='c'?(W-tw)/2:W-tw-pad;
+ var y=pos.indexOf('t')>-1?pad:pos=='c'?(H-th)/2:H-th-pad;
+ return[x,y]}
+async function render(x,s,maxDim){
+ var img=await load(x),W=img.naturalWidth,H=img.naturalHeight,sx=0,sy=0,sw=W,sh=H;
+ if(s.crop){if(W/H>s.crop){sw=Math.round(H*s.crop);sx=Math.round((W-sw)/2)}
+  else{sh=Math.round(W/s.crop);sy=Math.round((H-sh)/2)}}
+ var ow=sw,oh=sh;
+ if(s.w&&s.h){ow=s.w;oh=s.h}else if(s.w){ow=s.w;oh=Math.round(sh*s.w/sw)}
+ else if(s.h){oh=s.h;ow=Math.round(sw*s.h/sh)}
+ if(maxDim&&Math.max(ow,oh)>maxDim){var sc=maxDim/Math.max(ow,oh);ow=Math.max(1,Math.round(ow*sc));oh=Math.max(1,Math.round(oh*sc))}
+ var swap=(s.rotate==90||s.rotate==270),cw=swap?oh:ow,ch=swap?ow:oh;
+ var pad=s.shadow?Math.ceil(s.shadow*1.6):0;
+ var c=document.createElement('canvas');c.width=cw+pad*2;c.height=ch+pad*2;
+ var ctx=c.getContext('2d');
+ if(s.bg!='transparent'||s.format=='image/jpeg'){ctx.fillStyle=s.bg=='transparent'?'#ffffff':s.bg;ctx.fillRect(0,0,c.width,c.height)}
+ var scale=cw/(swap?oh:ow);
+ if(s.shadow){ctx.save();ctx.shadowColor=s.shadowColor;ctx.shadowBlur=s.shadow*scale;
+  ctx.shadowOffsetY=Math.round(s.shadow*.35*scale);ctx.fillStyle='#888';
+  roundRect(ctx,pad,pad,cw,ch,s.radius*scale);ctx.fill();ctx.restore()}
+ ctx.save();roundRect(ctx,pad,pad,cw,ch,s.radius*scale);ctx.clip();
+ ctx.translate(pad+cw/2,pad+ch/2);ctx.rotate(s.rotate*Math.PI/180);
+ ctx.scale((s.flipH?-1:1)*scale,(s.flipV?-1:1)*scale);
+ ctx.globalAlpha=s.opacity/100;
+ ctx.filter='brightness('+s.bright+'%) contrast('+s.contrast+'%) saturate('+s.sat+'%) hue-rotate('+s.hue+'deg) blur('+(s.blur*scale)+'px) grayscale('+s.gray+'%) sepia('+s.sepia+'%) invert('+s.invert+'%)';
+ ctx.drawImage(img,sx,sy,sw,sh,-ow/2,-oh/2,ow,oh);
+ ctx.restore();
+ if(s.sharp)sharpen(ctx,c.width,c.height,s.sharp);
+ var unit=Math.max(cw,ch)/1000;
+ if(s.border){ctx.save();ctx.lineWidth=s.border*scale;ctx.strokeStyle=s.borderColor;
+  roundRect(ctx,pad+s.border*scale/2,pad+s.border*scale/2,cw-s.border*scale,ch-s.border*scale,Math.max(0,s.radius*scale-s.border*scale/2));ctx.stroke();ctx.restore()}
+ if(s.text){ctx.save();var fs=s.textSize*unit;ctx.font='800 '+fs+'px Arial';ctx.textBaseline='top';
+  var tw=ctx.measureText(s.text).width,p=28*unit,xy=posXY(s.textPos,c.width,c.height,tw,fs,p);
+  ctx.lineWidth=Math.max(2,fs/12);ctx.strokeStyle='rgba(0,0,0,.55)';ctx.fillStyle=s.textColor;
+  ctx.strokeText(s.text,xy[0],xy[1]);ctx.fillText(s.text,xy[0],xy[1]);ctx.restore()}
+ if(s.sticker){ctx.save();var ss=s.stickerSize*unit;ctx.font=ss+'px "Segoe UI Emoji","Apple Color Emoji",sans-serif';
+  ctx.textBaseline='top';var swd=ctx.measureText(s.sticker).width,p2=24*unit,xy2=posXY(s.stickerPos,c.width,c.height,swd,ss,p2);
+  ctx.fillText(s.sticker,xy2[0],xy2[1]);ctx.restore()}
+ return c}
+var previewToken=0;
+async function preview(){
+ if(!files.length)return;
+ var token=++previewToken;
+ try{var c=await render(files[sel],settings(),1100);
+  if(token!=previewToken)return;
+  var pv=$('biePreview');pv.width=c.width;pv.height=c.height;
+  pv.getContext('2d').drawImage(c,0,0)}catch(e){msg('⚠️ This image could not be previewed.')}}
 function blob(c,type,q){return new Promise(function(res){c.toBlob(res,type,q)})}
-function dl(b,name){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
-function base(n){return n.replace(/\.[^.]+$/,'')}
 function ext(type){return type=='image/png'?'png':type=='image/webp'?'webp':'jpg'}
-function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-
-async function one(x,i){
- var img=await load(x.f),W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas'),ctx=c.getContext('2d');
- var type='image/jpeg',q=.92,suffix='-'+tool;
- if(tool=='rename'){var pat=$('nP').value||'image-{n}',n=(+$('nS').value||1)+i;
-   return{b:x.f,name:pat.replace('{n}',n)+'.'+(x.f.name.split('.').pop()||'jpg')}}
- if(tool=='resize'){var w=+$('rW').value||W,h=+$('rH').value||0;
-   if($('rK').value=='1'){if(!h)h=Math.round(H*w/W);else{var s=Math.min(w/W,h/H);w=Math.round(W*s);h=Math.round(H*s)}}
-   c.width=w;c.height=h;ctx.drawImage(img,0,0,w,h)}
- else if(tool=='compress'){var s2=Math.min(1,(+$('cW').value||1920)/W);c.width=Math.round(W*s2);c.height=Math.round(H*s2);
-   ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);q=+$('q').value/100}
- else if(tool=='convert'){c.width=W;c.height=H;type=$('f').value;q=+$('fQ').value/100;
-   if(type=='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H)}ctx.drawImage(img,0,0)}
- else if(tool=='watermark'){c.width=W;c.height=H;ctx.drawImage(img,0,0);
-   var fs=Math.max(18,Math.round(W/22));ctx.font='800 '+fs+'px Arial';ctx.globalAlpha=+$('wO').value/100;
-   ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=Math.max(2,fs/12);
-   var t=$('wT').value||'© YourBrand',tw2=ctx.measureText(t).width,p=fs*.7,pos=$('wP').value,px,py;
-   px=pos.indexOf('l')>-1?p:pos=='c'?(W-tw2)/2:W-tw2-p;
-   py=pos.indexOf('t')>-1?p+fs:pos=='c'?H/2:H-p;
-   ctx.strokeText(t,px,py);ctx.fillText(t,px,py);ctx.globalAlpha=1}
- else if(tool=='crop'){var r=+$('cr').value,sw=W,sh=H;
-   if(W/H>r)sw=Math.round(H*r);else sh=Math.round(W/r);
-   c.width=sw;c.height=sh;ctx.drawImage(img,(W-sw)/2,(H-sh)/2,sw,sh,0,0,sw,sh)}
- else if(tool=='rotate'){var v=$('ro').value,swap=(v=='90'||v=='270');
-   c.width=swap?H:W;c.height=swap?W:H;ctx.translate(c.width/2,c.height/2);
-   if(v=='fh')ctx.scale(-1,1);else if(v=='fv')ctx.scale(1,-1);else ctx.rotate(+v*Math.PI/180);
-   ctx.drawImage(img,-W/2,-H/2)}
- else if(tool=='white'){c.width=W;c.height=H;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(img,0,0)}
- else if(tool=='meta'){c.width=W;c.height=H;type=x.f.type=='image/png'?'image/png':'image/jpeg';
-   if(type=='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H)}ctx.drawImage(img,0,0)}
- var b=await blob(c,type,q);
- return{b:b,name:base(x.f.name)+suffix+'.'+ext(type)}}
-
-async function makePDF(){
- var pages=[];
- for(var i=0;i<files.length;i++){var img=await load(files[i].f),c=document.createElement('canvas');
-  c.width=img.naturalWidth;c.height=img.naturalHeight;var ctx=c.getContext('2d');
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0);
-  var b=await blob(c,'image/jpeg',.9),buf=new Uint8Array(await b.arrayBuffer());
-  pages.push({w:c.width,h:c.height,data:buf});msg('Preparing PDF… '+(i+1)+' / '+files.length)}
- var enc=new TextEncoder(),objs=[],kids=[];
- pages.forEach(function(p,i){var page=3+i*3,cont=page+1,im=page+2;kids.push(page+' 0 R');
-  var s=Math.min(523/p.w,770/p.h),dw=(p.w*s).toFixed(1),dh=(p.h*s).toFixed(1),
-      x=((595-dw)/2).toFixed(1),y=((842-dh)/2).toFixed(1),
-      stream='q '+dw+' 0 0 '+dh+' '+x+' '+y+' cm /Im'+i+' Do Q';
-  objs[page]=enc.encode(page+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im'+i+' '+im+' 0 R >> >> /Contents '+cont+' 0 R >>\nendobj\n');
-  objs[cont]=enc.encode(cont+' 0 obj\n<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream\nendobj\n');
-  var head=enc.encode(im+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.data.length+' >>\nstream\n'),
-      tail=enc.encode('\nendstream\nendobj\n'),all=new Uint8Array(head.length+p.data.length+tail.length);
-  all.set(head);all.set(p.data,head.length);all.set(tail,head.length+p.data.length);objs[im]=all});
- objs[1]=enc.encode('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
- objs[2]=enc.encode('2 0 obj\n<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+pages.length+' >>\nendobj\n');
- var parts=[enc.encode('%PDF-1.4\n')],off=[0],len=parts[0].length,total=2+pages.length*3;
- for(var n=1;n<=total;n++){off[n]=len;parts.push(objs[n]);len+=objs[n].length}
- var xref='xref\n0 '+(total+1)+'\n0000000000 65535 f \n';
- for(var n2=1;n2<=total;n2++)xref+=String(off[n2]).padStart(10,'0')+' 00000 n \n';
- xref+='trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+len+'\n%%EOF';
- parts.push(enc.encode(xref));
- return new Blob(parts,{type:'application/pdf'})}
-
-$('bieGo').onclick=async function(){
- if(!files.length)return;$('bieGo').disabled=true;msg('Processing…');
+$('bieApply').onclick=async function(){
+ if(!files.length)return;
+ this.disabled=true;msg('Applying edit to all '+files.length+' image(s)…');
+ var s=settings();
  try{
-  if(tool=='pdf'){dl(await makePDF(),'bulk-images.pdf');msg('✅ PDF downloaded — '+files.length+' page(s).')}
-  else{var before=0,after=0;
-   for(var i=0;i<files.length;i++){var r=await one(files[i],i);before+=files[i].f.size;after+=r.b.size;
-    dl(r.b,r.name);msg('Downloading '+(i+1)+' / '+files.length+' — '+r.name);await wait(350)}
-   msg('✅ Done! '+files.length+' image(s): '+fmt(before)+' → '+fmt(after)+'. Check your downloads folder.')}
- }catch(e){msg('⚠️ Something went wrong with one image. Try fewer or smaller files.')}
- $('bieGo').disabled=false};
-upd();
+  for(var i=0;i<files.length;i++){
+   var c=await render(files[i],s,520),b=await blob(c,'image/png',1);
+   if(files[i].editedUrl)URL.revokeObjectURL(files[i].editedUrl);
+   files[i].editedUrl=URL.createObjectURL(b);
+   msg('Applying edit… '+(i+1)+' / '+files.length)}
+  applied=true;renderThumbs();upd();
+  msg('✅ Edit applied to all '+files.length+' image(s). Now click Download All Images.');
+ }catch(e){msg('⚠️ Something went wrong applying the edit. Try fewer or smaller files.')}
+ this.disabled=!files.length};
+function dl(b,name){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+$('bieDownload').onclick=async function(){
+ if(!files.length||!applied)return;
+ this.disabled=true;var s=settings(),before=0,after=0;
+ try{
+  for(var i=0;i<files.length;i++){
+   var c=await render(files[i],s,0),b=await blob(c,s.format,s.quality);
+   before+=files[i].f.size;after+=b.size;
+   var name=(s.rename.indexOf('{n}')>-1?s.rename.replace('{n}',i+1):s.rename+'-'+(i+1))+'.'+ext(s.format);
+   dl(b,name);msg('Downloading '+(i+1)+' / '+files.length+' — '+name);await wait(350)}
+  msg('✅ Downloaded '+files.length+' edited image(s): '+fmt(before)+' → '+fmt(after)+'. Check your downloads folder.');
+ }catch(e){msg('⚠️ Something went wrong while downloading. Try fewer or smaller files.')}
+ this.disabled=!applied};
+outputs();upd();
 })();
 </script>
 </div>
