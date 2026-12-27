@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cricket World Cup — Play the Game</title>
+<meta name="description" content="Play a Cricket World Cup match in your browser. Pick any of 20 teams, win the toss, bat ball by ball with live commentary and a full scorecard.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050b1d;--bg2:#0a1633;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--txt:#f4f7ff;--mut:#9fb0d8;--gold:#ffc531;--gold2:#ff8a00;--green:#22c55e;--red:#ef4444;--blue:#2563eb}
+body{font-family:'Segoe UI',system-ui,Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1d3a8a,var(--bg2) 45%,var(--bg));color:var(--txt);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,11,29,.8);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}.logo .cup{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;font-size:20px}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--gold)}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:2px;color:#ffb4b4}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
+.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:700}
+.icon-btn.on{border-color:var(--gold);color:var(--gold)}
+.hero{text-align:center;padding:42px 10px 6px}.kicker{letter-spacing:4px;font-size:12px;font-weight:800;color:var(--gold)}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;font-weight:950;margin:10px 0}
+.hero h1 span{background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:650px;margin:auto;line-height:1.6}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 18px;font-size:13px;color:var(--mut)}.stats b{color:#fff;font-size:17px;display:block}
+.step{display:flex;align-items:center;gap:12px;margin:32px 0 14px}.step .n{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1000;font-weight:950;display:grid;place-items:center}
+.step h2{font-size:21px}.step span{color:var(--mut);font-size:13px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.team{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1.5px solid var(--line);border-radius:16px;padding:15px 14px;cursor:pointer;text-align:left;color:var(--txt);position:relative;overflow:hidden;transition:.18s}
+.team:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
+.team:hover{transform:translateY(-3px)}.team.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,197,49,.45)}
+.team.opp{border-color:#60a5fa;box-shadow:0 0 0 2px rgba(96,165,250,.4)}
+.badge{width:46px;height:46px;border-radius:13px;background:var(--c,#334155);display:grid;place-items:center;font-weight:950;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);margin-bottom:9px}
+.team h3{font-size:16px}.tag{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px;text-transform:uppercase;min-height:14px}
+.bars{margin-top:9px;display:grid;gap:5px}.bars label{font-size:10px;color:var(--mut);display:flex;justify-content:space-between}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.vs-bar{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.vs-side{text-align:center;min-width:150px}.vs-side .badge{width:58px;height:58px;border-radius:16px;margin:0 auto 7px}.vs-side small{display:block;color:var(--mut)}
+.vs{font-size:26px;font-weight:950;color:var(--gold);font-style:italic}
+.opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{background:var(--card);border:1.5px solid var(--line);color:var(--txt);padding:10px 18px;border-radius:99px;cursor:pointer;font-weight:800}
+.chip.sel{border-color:var(--gold);color:var(--gold)}
+.big-btn{display:block;margin:26px auto 0;background:linear-gradient(90deg,var(--gold2),var(--gold));color:#1c1200;border:0;font-size:19px;font-weight:950;padding:17px 50px;border-radius:99px;cursor:pointer;box-shadow:0 16px 38px rgba(255,150,0,.35)}
+.big-btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{color:var(--mut);font-size:12.5px;text-align:center;margin-top:10px;line-height:1.55}
+#match{display:none;margin-top:28px}
+.stadium{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#0b1e4b,#12306e 34%,#14532d 35%,#166534 62%,#14532d);min-height:392px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.flood{position:absolute;top:12px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,220,.95),transparent 65%)}
+.crowd{position:absolute;left:0;right:0;top:50px;height:76px;opacity:.55;background-image:radial-gradient(circle at 6px 6px,#fda4af 2.4px,transparent 2.6px),radial-gradient(circle at 16px 14px,#93c5fd 2.4px,transparent 2.6px),radial-gradient(circle at 10px 24px,#fde68a 2.4px,transparent 2.6px),radial-gradient(circle at 22px 4px,#a7f3d0 2.4px,transparent 2.6px);background-size:28px 30px}
+.boards{position:absolute;left:0;right:0;top:126px;height:26px;background:linear-gradient(90deg,#1e40af,#7c2d12,#065f46,#581c87,#1e40af);display:flex;align-items:center;justify-content:space-around;font-size:11px;font-weight:900;letter-spacing:2px}
+.pitch{position:absolute;left:50%;bottom:36px;transform:translateX(-50%) perspective(420px) rotateX(52deg);width:190px;height:300px;background:linear-gradient(180deg,#e7c98f,#d9b978);border-radius:8px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.stumps{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px}.stumps i{width:6px;height:34px;background:#facc15;border-radius:3px 3px 0 0}
+#stumpsBat{bottom:92px}#stumpsBowl{bottom:240px;transform:translateX(-50%) scale(.72)}
+.player{position:absolute;font-size:62px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));transition:transform .25s}
+#batsman{left:calc(50% - 120px);bottom:70px}#bowler{left:calc(50% + 54px);bottom:224px;font-size:44px}
+#batsman.swing{transform:rotate(-16deg)}
+#ball{position:absolute;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dbeafe 45%,#93c5fd);left:calc(50% + 66px);bottom:240px;opacity:0;z-index:5}
+.flash{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:8}
+.flash b{font-size:clamp(50px,10vw,100px);font-weight:950;font-style:italic;text-shadow:0 18px 44px rgba(0,0,0,.6);opacity:0}
+.flash.show b{animation:flash 1.25s ease forwards}
+@keyframes flash{0%{opacity:0;transform:scale(.55)}22%{opacity:1;transform:scale(1.08)}40%{transform:scale(1)}78%{opacity:1}100%{opacity:0}}
+.scorebug{position:absolute;left:16px;right:16px;bottom:14px;z-index:9;background:linear-gradient(90deg,rgba(2,6,23,.94),rgba(30,41,82,.92));border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:11px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tm{font-weight:950;letter-spacing:.6px}.tm i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+.score{font-size:30px;font-weight:950}.ov{color:var(--mut);font-weight:700;font-size:13px}
+.meta{margin-left:auto;text-align:right;font-size:12.5px;color:#c7d4f5;line-height:1.5}.meta b{color:var(--gold)}
+.this-over{display:flex;gap:5px}.this-over i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;background:rgba(255,255,255,.15)}
+.this-over i.w{background:var(--red)}.this-over i.f{background:var(--blue)}.this-over i.s{background:var(--green)}
+.grid{display:grid;grid-template-columns:1.25fr .95fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.meta{display:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h3{font-size:14px;letter-spacing:2px;color:var(--gold);margin-bottom:12px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.shot{background:rgba(255,255,255,.07);border:1.5px solid var(--line);color:var(--txt);border-radius:14px;padding:14px;cursor:pointer;text-align:left}
+.shot.sel{border-color:var(--gold);background:rgba(255,197,49,.12)}.shot b{display:block;font-size:16px}.shot small{color:var(--mut);display:block;margin-top:3px;line-height:1.45}
+.risk{float:right;font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;background:rgba(34,197,94,.18);color:#86efac}
+.risk.mid{background:rgba(255,197,49,.18);color:var(--gold)}.risk.high{background:rgba(239,68,68,.2);color:#fca5a5}
+.timing{margin-top:16px}.timing label{font-size:12px;color:var(--mut);font-weight:800;letter-spacing:1.2px}
+.tbar{position:relative;height:22px;border-radius:99px;background:linear-gradient(90deg,#7f1d1d,#b45309 32%,#16a34a 46%,#22c55e 50%,#16a34a 54%,#b45309 68%,#7f1d1d);margin-top:8px;overflow:hidden}
+.sweet{position:absolute;left:46%;width:8%;top:0;bottom:0;background:rgba(255,255,255,.55);border-left:2px solid #fff;border-right:2px solid #fff}
+#needle{position:absolute;top:-2px;bottom:-2px;width:5px;background:#fff;box-shadow:0 0 12px #fff;left:0}
+.hit-btn{width:100%;margin-top:15px;background:linear-gradient(90deg,var(--gold2),var(--gold));border:0;color:#1c1200;font-size:20px;font-weight:950;padding:16px;border-radius:14px;cursor:pointer}
+.hit-btn:disabled{opacity:.45}
+.comm{max-height:460px;overflow:auto;display:grid;gap:9px;padding-right:4px}
+.c-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-left:4px solid #64748b;border-radius:11px;padding:10px 12px;font-size:14px;line-height:1.55;color:#eef2ff}
+.c-item b.ov{color:var(--gold);font-size:12px}.c-item.w{border-left-color:var(--red)}.c-item.f{border-left-color:#60a5fa}.c-item.s{border-left-color:var(--green)}
+.c-item.big{background:linear-gradient(90deg,rgba(255,197,49,.16),rgba(255,255,255,.04));border-left-color:var(--gold)}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-size:11px;letter-spacing:1.3px;padding:7px 6px;border-bottom:1px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07)}td.r,th.r{text-align:right}tr.now td{color:var(--gold);font-weight:800}
+.banner{display:none;text-align:center;background:linear-gradient(160deg,rgba(255,197,49,.18),rgba(255,255,255,.05));border:1.5px solid var(--gold);border-radius:20px;padding:30px 20px;margin-top:16px}
+.banner h2{font-size:clamp(26px,4.5vw,42px);font-weight:950;margin:8px 0}.banner p{color:var(--mut);line-height:1.65}
+footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:44px;line-height:1.7}
+</style></head><body>
+<div class="topbar"><div class="topbar-in">
+<div class="logo"><span class="cup">🏆</span><span>CRICKET WORLD CUP<small>PLAY THE GAME</small></span></div>
+<button class="icon-btn" id="voiceBtn">🔇 Voice</button>
+<button class="icon-btn on" id="soundBtn">🔊 Sound</button>
+<div class="live"><i></i>LIVE</div></div></div>
+<div class="wrap">
+<div class="hero"><div class="kicker">🏏 THE BIGGEST STAGE IN CRICKET</div>
+<h1>Win the <span>World Cup</span><br>Ball by Ball</h1>
+<p>Pick your team from all 20 World Cup nations, win the toss, time your shots in the sweet spot and chase down the target — with live ball-by-ball commentary, just like a real match broadcast.</p>
+<div class="stats"><div><b>20</b>Teams</div><div><b>220</b>Players</div><div><b>2</b>Innings</div><div><b>🎙️</b>Live Commentary</div></div></div>
+
+<div id="setup">
+<div class="step"><span class="n">1</span><h2>Choose your team</h2><span>— then tap another team as your opponent</span></div>
+<div class="teams" id="teamGrid"></div>
+<div class="step"><span class="n">2</span><h2>Match format</h2><span>— overs per side</span></div>
+<div class="opts" id="overOpts">
+<button class="chip" data-overs="2">⚡ 2 Overs · Quick</button>
+<button class="chip sel" data-overs="5">🔥 5 Overs · Classic</button>
+<button class="chip" data-overs="10">🏆 10 Overs · Final</button></div>
+<div class="vs-bar">
+<div class="vs-side"><div class="badge" id="vsYouBadge">?</div><b id="vsYou">Your Team</b><small>You</small></div>
+<div class="vs">VS</div>
+<div class="vs-side"><div class="badge" id="vsOppBadge">?</div><b id="vsOpp">Opponent</b><small>CPU</small></div></div>
+<button class="big-btn" id="startBtn" disabled>Pick two teams to play</button>
+<p class="hint">First tap = your team · second tap = opponent · tap again to change</p>
+</div>
+
+<div id="match">
+<div class="stadium">
+<div class="flood" style="left:4%"></div><div class="flood" style="right:4%"></div><div class="crowd"></div>
+<div class="boards"><span>WORLD CUP</span><span>🏏 PLAY BOLD</span><span>WORLD CUP</span><span>⭐ FINAL</span><span>WORLD CUP</span></div>
+<div class="pitch"></div>
+<div class="stumps" id="stumpsBowl"><i></i><i></i><i></i></div>
+<div class="stumps" id="stumpsBat"><i></i><i></i><i></i></div>
+<div class="player" id="bowler">🏃</div><div class="player" id="batsman">🏏</div><div id="ball"></div>
+<div class="flash" id="flash"><b id="flashTxt">FOUR!</b></div>
+<div class="scorebug">
+<div><div class="tm"><i id="bugColor"></i><span id="bugTeam">—</span></div><div class="ov" id="bugBatters">—</div></div>
+<div><span class="score" id="bugScore">0/0</span> <span class="ov" id="bugOvers">(0.0 ov)</span></div>
+<div class="this-over" id="thisOver"></div><div class="meta" id="bugMeta"></div>
+</div></div>
+
+<div class="banner" id="banner"><div style="font-size:56px">🏆</div><h2 id="bannerTitle"></h2><p id="bannerText"></p>
+<button class="big-btn" onclick="location.reload()">↻ Play Again</button></div>
+
+<div class="grid"><div>
+<div class="panel"><h3>🏏 YOUR SHOT</h3><div class="shots" id="shots"></div>
+<div class="timing"><label>TIMING — HIT WHEN THE NEEDLE IS IN THE WHITE ZONE</label>
+<div class="tbar"><div class="sweet"></div><div id="needle"></div></div></div>
+<button class="hit-btn" id="hitBtn">▶ BOWL THE BALL</button>
+<p class="hint" id="controlHint">Press BOWL, watch the ball come in, then press HIT at the perfect moment. Better timing = bigger shots. Lofted shots score fast but can get you out!</p></div>
+<div class="panel" style="margin-top:16px"><h3>📋 SCORECARD</h3><div id="card"></div></div>
+</div>
+<div class="panel"><h3>🎙️ LIVE COMMENTARY</h3><div class="comm" id="comm"></div></div>
+</div></div>
+<footer>Free browser game · No download, no sign-up · Works on mobile &amp; desktop<br>Unofficial fan game for entertainment. Team and player names belong to their respective owners.</footer>
+</div>
+<script>
+const TEAMS=[
+{name:"India",code:"IND",color:"#2563eb",bat:94,bowl:90,tag:"🏆 Champions",players:["Rohit Sharma","Shubman Gill","Virat Kohli","Shreyas Iyer","KL Rahul","Hardik Pandya","Ravindra Jadeja","Axar Patel","Kuldeep Yadav","Jasprit Bumrah","Mohammed Siraj"]},
+{name:"Australia",code:"AUS",color:"#ca8a04",bat:92,bowl:91,tag:"6× Champions",players:["Travis Head","David Warner","Steve Smith","Marnus Labuschagne","Glenn Maxwell","Marcus Stoinis","Alex Carey","Pat Cummins","Mitchell Starc","Adam Zampa","Josh Hazlewood"]},
+{name:"England",code:"ENG",color:"#1d4ed8",bat:90,bowl:86,tag:"2019 Champions",players:["Jonny Bairstow","Dawid Malan","Joe Root","Ben Stokes","Harry Brook","Jos Buttler","Moeen Ali","Chris Woakes","Adil Rashid","Mark Wood","Reece Topley"]},
+{name:"New Zealand",code:"NZ",color:"#111827",bat:88,bowl:87,tag:"Black Caps",players:["Devon Conway","Will Young","Kane Williamson","Daryl Mitchell","Tom Latham","Glenn Phillips","Mitchell Santner","Matt Henry","Lockie Ferguson","Trent Boult","Ish Sodhi"]},
+{name:"South Africa",code:"SA",color:"#16a34a",bat:89,bowl:88,tag:"Proteas",players:["Quinton de Kock","Temba Bavuma","Rassie van der Dussen","Aiden Markram","Heinrich Klaasen","David Miller","Marco Jansen","Keshav Maharaj","Kagiso Rabada","Lungi Ngidi","Tabraiz Shamsi"]},
+{name:"Pakistan",code:"PAK",color:"#15803d",bat:87,bowl:89,tag:"1992 Champions",players:["Fakhar Zaman","Imam-ul-Haq","Babar Azam","Mohammad Rizwan","Saud Shakeel","Iftikhar Ahmed","Shadab Khan","Shaheen Afridi","Hasan Ali","Haris Rauf","Usama Mir"]},
+{name:"Bangladesh",code:"BAN",color:"#047857",bat:82,bowl:81,tag:"Tigers",players:["Litton Das","Tanzid Hasan","Najmul Hossain Shanto","Shakib Al Hasan","Mushfiqur Rahim","Mahmudullah","Mehidy Hasan Miraz","Taskin Ahmed","Mustafizur Rahman","Shoriful Islam","Nasum Ahmed"]},
+{name:"Sri Lanka",code:"SL",color:"#1e3a8a",bat:83,bowl:82,tag:"1996 Champions",players:["Pathum Nissanka","Dimuth Karunaratne","Kusal Mendis","Sadeera Samarawickrama","Charith Asalanka","Dhananjaya de Silva","Dasun Shanaka","Maheesh Theekshana","Dunith Wellalage","Kasun Rajitha","Dilshan Madushanka"]},
+{name:"Afghanistan",code:"AFG",color:"#0369a1",bat:82,bowl:84,tag:"Giant Killers",players:["Rahmanullah Gurbaz","Ibrahim Zadran","Rahmat Shah","Hashmatullah Shahidi","Azmatullah Omarzai","Mohammad Nabi","Najibullah Zadran","Rashid Khan","Mujeeb Ur Rahman","Noor Ahmad","Fazalhaq Farooqi"]},
+{name:"Netherlands",code:"NED",color:"#ea580c",bat:78,bowl:76,tag:"Dutch Lions",players:["Vikramjit Singh","Max O'Dowd","Colin Ackermann","Bas de Leede","Teja Nidamanuru","Scott Edwards","Roelof van der Merwe","Logan van Beek","Aryan Dutt","Paul van Meekeren","Ryan Klein"]},
+{name:"West Indies",code:"WI",color:"#7f1d1d",bat:84,bowl:79,tag:"2× Champions",players:["Brandon King","Shai Hope","Shimron Hetmyer","Nicholas Pooran","Rovman Powell","Jason Holder","Romario Shepherd","Akeal Hosein","Alzarri Joseph","Gudakesh Motie","Jayden Seales"]},
+{name:"Zimbabwe",code:"ZIM",color:"#b91c1c",bat:77,bowl:75,tag:"Chevrons",players:["Craig Ervine","Sean Williams","Sikandar Raza","Ryan Burl","Wesley Madhevere","Clive Madande","Luke Jongwe","Blessing Muzarabani","Richard Ngarava","Tendai Chatara","Wellington Masakadza"]},
+{name:"Ireland",code:"IRE",color:"#059669",bat:79,bowl:76,tag:"Giant Slayers",players:["Paul Stirling","Andy Balbirnie","Harry Tector","Lorcan Tucker","Curtis Campher","George Dockrell","Gareth Delany","Mark Adair","Andy McBrine","Josh Little","Craig Young"]},
+{name:"Scotland",code:"SCO",color:"#1e40af",bat:76,bowl:74,tag:"Bravehearts",players:["George Munsey","Kyle Coetzer","Richie Berrington","Matthew Cross","Michael Leask","Chris Greaves","Mark Watt","Safyaan Sharif","Brad Wheal","Chris Sole","Hamza Tahir"]},
+{name:"Nepal",code:"NEP",color:"#dc2626",bat:74,bowl:73,tag:"Rhinos",players:["Kushal Bhurtel","Aasif Sheikh","Rohit Paudel","Dipendra Singh Airee","Kushal Malla","Sompal Kami","Karan KC","Sandeep Lamichhane","Lalit Rajbanshi","Gulsan Jha","Bhim Sharki"]},
+{name:"USA",code:"USA",color:"#172554",bat:75,bowl:72,tag:"Hosts",players:["Steven Taylor","Monank Patel","Aaron Jones","Andries Gous","Corey Anderson","Harmeet Singh","Nosthush Kenjige","Ali Khan","Saurabh Netravalkar","Jasdeep Singh","Shadley van Schalkwyk"]},
+{name:"Canada",code:"CAN",color:"#ef4444",bat:73,bowl:71,tag:"Maple Leafs",players:["Aaron Johnson","Navneet Dhaliwal","Pargat Singh","Nicholas Kirton","Shreyas Movva","Dilon Heyliger","Saad Bin Zafar","Harsh Thaker","Kaleem Sana","Jeremy Gordon","Junaid Siddiqui"]},
+{name:"Namibia",code:"NAM",color:"#0284c7",bat:72,bowl:71,tag:"Eagles",players:["Nikolaas Davin","Michael van Lingen","Gerhard Erasmus","Jan Frylinck","JJ Smit","David Wiese","Zane Green","Ruben Trumpelmann","Tangeni Lungameni","Bernard Scholtz","Ben Shikongo"]},
+{name:"Oman",code:"OMA",color:"#991b1b",bat:71,bowl:70,tag:"Red Warriors",players:["Jatinder Singh","Kashyap Prajapati","Aqib Ilyas","Zeeshan Maqsood","Mohammad Nadeem","Ayaan Khan","Shoaib Khan","Mehran Khan","Bilal Khan","Fayyaz Butt","Shakeel Ahmed"]},
+{name:"UAE",code:"UAE",color:"#065f46",bat:72,bowl:70,tag:"Falcons",players:["Muhammad Waseem","Vriitya Aravind","Chirag Suri","Basil Hameed","Asif Khan","Aayan Afzal Khan","Rohan Mustafa","Zahoor Khan","Junaid Siddique","Karthik Meiyappan","Sanchit Sharma"]}];
+const SHOTS=[
+{id:"def",name:"🛡️ Defensive",risk:"SAFE",cls:"",desc:"Block it out. Dots and singles, almost never out."},
+{id:"drive",name:"🎯 Classic Drive",risk:"MEDIUM",cls:"mid",desc:"Through the covers. Fours when timed well."},
+{id:"pull",name:"💪 Pull / Cut",risk:"MEDIUM",cls:"mid",desc:"Attack the short ball. Boundaries, some risk."},
+{id:"loft",name:"🚀 Lofted Smash",risk:"HIGH RISK",cls:"high",desc:"Over the top! Sixes — or caught in the deep."}];
+const COMM={
+dot:["Beaten! {bowl} swings it past the edge of {bat}'s bat. Dot ball, pressure builds.","Solid defence from {bat}, straight back to {bowl}. No run.","{bowl} bowls a tight line, {bat} can only push it to cover. Dot ball.","Appeal for LBW... turned down! {bat} survives, and it's a dot.","Slower ball from {bowl}, {bat} is early on the shot. Clever bowling, no run."],
+one:["Worked away off the pads by {bat}, they scamper through for a single.","Pushed into the gap at mid-wicket, {bat} rotates the strike. One run.","Quick single! {bat} drops it short and they set off — good running.","{bowl} strays onto the pads, {bat} flicks it away for one."],
+two:["Placed beautifully into the gap, {bat} pushes hard and they come back for two!","Driven wide of long-off, excellent running — two runs added.","{bat} works it into the deep, they take two comfortably."],
+three:["Chased down just inside the rope! {bat} gets three, superb effort in the deep."],
+four:["FOUR! Glorious from {bat} — races away to the boundary, the crowd is on its feet!","CRACKED through the covers by {bat}! No need to run for that, four runs!","Short and punished! {bat} pulls it fiercely to the fence. FOUR!","Edged... and it flies past the keeper for four! {bowl} can't believe it."],
+six:["SIX! MASSIVE from {bat}! Launched high over long-on and into the stands!","HUGE! {bat} clears the front leg and deposits {bowl} over mid-wicket for six!","That's enormous! {bat} sends it sailing over the sightscreen — SIX!"],
+wicket:["OUT! {bowl} strikes! {bat} holes out in the deep — the fielding side erupts!","BOWLED HIM! {bowl} shatters the stumps, {bat} has to walk back!","CAUGHT! {bat} skies it and the fielder settles under it. Big wicket!","LBW! Dead in front, the finger goes up. {bat} departs, {bowl} celebrates!"]};
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)];
+let you=null,opp=null,overs=5,shot="drive",M=null,needleTimer=null,needlePos=0,needleDir=1,ballInFlight=false,simTimer=null;
+let voiceOn=false,soundOn=true,audioCtx=null;
+$("teamGrid").innerHTML=TEAMS.map((t,i)=>`<button class="team" data-i="${i}" style="--c:${t.color}"><div class="badge">${t.code}</div><h3>${t.name}</h3><div class="tag">${t.tag}</div><div class="bars"><label>BATTING <span>${t.bat}</span></label><div class="bar"><i style="width:${t.bat}%"></i></div><label>BOWLING <span>${t.bowl}</span></label><div class="bar"><i style="width:${t.bowl}%"></i></div></div></button>`).join("");
+document.querySelectorAll(".team").forEach(el=>el.onclick=()=>{const t=TEAMS[+el.dataset.i];
+if(you===t)you=null;else if(opp===t)opp=null;else if(!you)you=t;else opp=t;refresh();});
+function refresh(){document.querySelectorAll(".team").forEach(el=>{const t=TEAMS[+el.dataset.i];el.classList.toggle("sel",t===you);el.classList.toggle("opp",t===opp);});
+const set=(b,n,t,l)=>{$(b).textContent=t?t.code:"?";$(b).style.background=t?t.color:"#334155";$(n).textContent=t?t.name:l;};
+set("vsYouBadge","vsYou",you,"Your Team");set("vsOppBadge","vsOpp",opp,"Opponent");
+$("startBtn").disabled=!(you&&opp);$("startBtn").textContent=you&&opp?`🏏 Start Match — ${you.code} vs ${opp.code}`:"Pick two teams to play";}
+$("overOpts").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#overOpts .chip").forEach(c=>c.classList.remove("sel"));b.classList.add("sel");overs=+b.dataset.overs;};
+$("shots").innerHTML=SHOTS.map(s=>`<button class="shot ${s.id===shot?'sel':''}" data-id="${s.id}"><span class="risk ${s.cls}">${s.risk}</span><b>${s.name}</b><small>${s.desc}</small></button>`).join("");
+$("shots").onclick=e=>{const b=e.target.closest(".shot");if(!b||ballInFlight)return;shot=b.dataset.id;document.querySelectorAll(".shot").forEach(c=>c.classList.toggle("sel",c===b));};
+function beep(f,d,type="sine",g=.1){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),gn=audioCtx.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,audioCtx.currentTime);gn.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(gn).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(e){}}
+function crowd(big){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,big?.5:.25,"triangle",big?.13:.06),i*90));}
+function speak(t){if(!voiceOn||!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.06;speechSynthesis.speak(u);}
+$("voiceBtn").onclick=()=>{voiceOn=!voiceOn;$("voiceBtn").textContent=voiceOn?"🎙️ Voice ON":"🔇 Voice";$("voiceBtn").classList.toggle("on",voiceOn);if(voiceOn)speak("Voice commentary on. Welcome to the World Cup!");};
+$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 Sound":"🔇 Sound";$("soundBtn").classList.toggle("on",soundOn);};
+function newInnings(team,bowlTeam){return{team,bowlTeam,score:0,wickets:0,balls:0,thisOver:[],striker:0,nonStriker:1,nextIn:2,bowlerIdx:0,
+batters:team.players.map(n=>({name:n,runs:0,balls:0,fours:0,sixes:0,out:false,batted:false,how:""})),
+bowlers:bowlTeam.players.slice(6).map(n=>({name:n,balls:0,runs:0,wickets:0}))};}
+const bowler=inn=>inn.bowlers[inn.bowlerIdx%inn.bowlers.length];
+const ovStr=b=>Math.floor(b/6)+"."+(b%6);
+function comm(html,cls="",say=""){const d=document.createElement("div");d.className="c-item "+cls;d.innerHTML=html;$("comm").prepend(d);if(say)speak(say);}
+function applyBall(inn,runs,isW){
+const bat=inn.batters[inn.striker],bw=bowler(inn);
+bat.batted=true;bat.balls++;bw.balls++;bw.runs+=runs;inn.balls++;inn.score+=runs;
+inn.thisOver.push(isW?"W":String(runs));
+if(isW){bat.out=true;bat.how="b "+bw.name;inn.wickets++;bw.wickets++;}
+else{bat.runs+=runs;if(runs===4)bat.fours++;if(runs===6)bat.sixes++;if(runs%2)[inn.striker,inn.nonStriker]=[inn.nonStriker,inn.striker];}
+const key=isW?"wicket":runs===0?"dot":runs===1?"one":runs===2?"two":runs===3?"three":runs===4?"four":"six";
+const line=pick(COMM[key]).replaceAll("{bat}",bat.name).replaceAll("{bowl}",bw.name);
+comm(`<b class="ov">${ovStr(inn.balls)} ov · ${inn.team.code} ${inn.score}/${inn.wickets}</b><br>${line}`,isW?"w":runs===4?"f":runs===6?"s":"",line);
+if(isW&&inn.wickets<10&&inn.nextIn<11){inn.striker=inn.nextIn++;comm(`🚶 <b>${inn.batters[inn.striker].name}</b> walks out to the middle. ${inn.team.name} ${inn.score}/${inn.wickets}.`,"big");}
+if(inn.balls%6===0&&inn.balls>0){[inn.striker,inn.nonStriker]=[inn.nonStriker,inn.striker];
+comm(`<b>End of over ${inn.balls/6}:</b> ${inn.team.name} ${inn.score}/${inn.wickets} · CRR ${(inn.score/(inn.balls/6)).toFixed(2)}${M.target?` · Need ${Math.max(0,M.target-inn.score)} off ${overs*6-inn.balls} balls`:""}`,"big");
+inn.thisOver=[];inn.bowlerIdx++;}
+render();}
+const inningsOver=inn=>inn.wickets>=10||inn.balls>=overs*6||(M.target&&inn.score>=M.target);
+function outcome(timing,shotId,batR,bowlR){
+const t=timing+(batR-bowlR)/100*.35;let table;
+if(shotId==="def")table=t>.75?[[0,35],[1,50],[2,13],[4,2]]:[[0,62],[1,33],[2,5]];
+else if(shotId==="drive")table=t>.85?[[1,14],[2,20],[4,52],[6,10],[0,4]]:t>.6?[[0,22],[1,34],[2,16],[4,24],[6,4]]:t>.35?[[0,40],[1,34],[2,10],[4,9],["W",7]]:[[0,52],[1,26],[2,6],["W",16]];
+else if(shotId==="pull")table=t>.85?[[1,12],[2,16],[4,46],[6,22],[0,4]]:t>.6?[[0,24],[1,30],[2,14],[4,22],[6,6],["W",4]]:t>.35?[[0,40],[1,30],[2,8],[4,10],["W",12]]:[[0,50],[1,24],[4,5],["W",21]];
+else table=t>.88?[[6,58],[4,24],[1,8],[2,6],["W",4]]:t>.65?[[6,34],[4,20],[1,16],[2,8],[0,10],["W",12]]:t>.4?[[6,16],[4,12],[1,22],[0,24],["W",26]]:[[6,6],[1,18],[0,34],["W",42]];
+let total=0;table.forEach(x=>total+=x[1]);let r=Math.random()*total;
+for(const[v,w]of table){if((r-=w)<0)return v;}return 0;}
+function simBall(inn){const need=M.target?M.target-inn.score:null,bl=overs*6-inn.balls,rrr=need?need/(bl/6):0;
+const s=rrr>11||(!need&&inn.balls>overs*6*.75)?"loft":rrr>8?"pull":Math.random()<.55?"drive":"def";
+return outcome(Math.min(1,Math.max(0,.45+Math.random()*.55+(inn.team.bat-82)/160)),s,inn.team.bat,inn.bowlTeam.bowl);}
+function render(){if(!M)return;const inn=M.inn;
+$("bugColor").style.background=inn.team.color;$("bugTeam").textContent=inn.team.name.toUpperCase();
+$("bugScore").textContent=`${inn.score}/${inn.wickets}`;$("bugOvers").textContent=`(${ovStr(inn.balls)} / ${overs} ov)`;
+const s=inn.batters[inn.striker],ns=inn.batters[inn.nonStriker];
+$("bugBatters").textContent=`${s.name.split(" ").pop()} ${s.runs}* (${s.balls}) · ${ns.name.split(" ").pop()} ${ns.runs} (${ns.balls})`;
+let meta=`CRR <b>${inn.balls?(inn.score/(inn.balls/6)).toFixed(2):"0.00"}</b> · Bowler <b>${bowler(inn).name.split(" ").pop()}</b>`;
+if(M.target){const need=M.target-inn.score,bl=overs*6-inn.balls;
+meta+=need>0?`<br>Target <b>${M.target}</b> · Need <b>${need}</b> off <b>${bl}</b> · RRR <b>${bl?(need/(bl/6)).toFixed(2):"—"}</b>`:`<br>Target <b>${M.target}</b> reached! 🎉`;}
+$("bugMeta").innerHTML=meta;
+$("thisOver").innerHTML=inn.thisOver.map(x=>`<i class="${x==="W"?"w":x==="4"?"f":x==="6"?"s":""}">${x}</i>`).join("");
+let html=M.first?inningsCard(M.first,"1st Innings"):"";
+html+=inningsCard(inn,M.first?"2nd Innings":"1st Innings");$("card").innerHTML=html;}
+function inningsCard(inn,title){
+const rows=inn.batters.filter(b=>b.batted||b===inn.batters[inn.striker]||b===inn.batters[inn.nonStriker]).map(b=>{
+const now=!b.out&&(b===inn.batters[inn.striker]||b===inn.batters[inn.nonStriker]);
+return `<tr class="${now?"now":""}"><td>${b.name}${b===inn.batters[inn.striker]&&!b.out?" *":""}<br><small style="color:var(--mut)">${b.out?b.how:"not out"}</small></td><td class="r"><b>${b.runs}</b></td><td class="r">${b.balls}</td><td class="r">${b.fours}</td><td class="r">${b.sixes}</td><td class="r">${b.balls?Math.round(b.runs/b.balls*100):"—"}</td></tr>`;}).join("");
+const dnb=inn.batters.filter(b=>!b.batted&&b!==inn.batters[inn.striker]&&b!==inn.batters[inn.nonStriker]).map(b=>b.name).join(", ");
+const br=inn.bowlers.filter(b=>b.balls>0).map(b=>`<tr><td>${b.name}</td><td class="r">${ovStr(b.balls)}</td><td class="r">${b.runs}</td><td class="r"><b>${b.wickets}</b></td><td class="r">${(b.runs/(b.balls/6)).toFixed(1)}</td></tr>`).join("");
+return `<h3 style="margin-top:8px">${title} — ${inn.team.name} ${inn.score}/${inn.wickets} (${ovStr(inn.balls)} ov)</h3>
+<table><tr><th>Batter</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr>${rows}</table>
+${dnb?`<p style="color:var(--mut);font-size:12px;margin:8px 0">Did not bat: ${dnb}</p>`:""}
+${br?`<table><tr><th>Bowler</th><th class="r">Ov</th><th class="r">Runs</th><th class="r">Wkts</th><th class="r">Econ</th></tr>${br}</table>`:""}`;}
+function flash(text,color){const f=$("flash");$("flashTxt").textContent=text;$("flashTxt").style.color=color||"#fff";f.classList.remove("show");void f.offsetWidth;f.classList.add("show");}
+$("startBtn").onclick=()=>{
+$("setup").style.display="none";$("match").style.display="block";
+window.scrollTo({top:$("match").offsetTop-70,behavior:"auto"});
+const batFirst=Math.random()<.5?you:opp;
+M={target:null,first:null,over:false,inn:newInnings(batFirst,batFirst===you?opp:you)};
+comm(`🎙️ <b>Welcome to the World Cup!</b> It's ${you.name} vs ${opp.name}, ${overs} overs a side, a packed stadium and a perfect batting pitch.`,"big",`Welcome to the World Cup! ${you.name} versus ${opp.name}.`);
+comm(`🪙 <b>The toss:</b> ${batFirst.name} win the toss and elect to <b>bat first</b>. ${M.inn.batters[0].name} and ${M.inn.batters[1].name} stride out to open.`,"big");
+crowd(true);render();
+if(batFirst===you)setHit("bowl");
+else{$("hitBtn").disabled=true;$("hitBtn").textContent="⏳ "+opp.name.toUpperCase()+" BATTING…";
+$("controlHint").textContent=opp.name+" are batting first. Watch the commentary — your chase comes next!";simInnings();}};
+function setHit(mode){const b=$("hitBtn");b.disabled=false;b.dataset.mode=mode;b.textContent=mode==="bowl"?"▶ BOWL THE BALL":"🏏 HIT!";}
+function startNeedle(){needlePos=0;needleDir=1;clearInterval(needleTimer);
+needleTimer=setInterval(()=>{needlePos+=needleDir*2.6;if(needlePos>=100){needlePos=100;needleDir=-1;}if(needlePos<=0){needlePos=0;needleDir=1;}$("needle").style.left=`calc(${needlePos}% - 2px)`;},16);}
+function animateBall(){const ball=$("ball");ball.style.opacity=1;ball.style.transition="none";
+ball.style.left="calc(50% + 66px)";ball.style.bottom="240px";ball.style.transform="scale(.65)";
+requestAnimationFrame(()=>{ball.style.transition="all .85s cubic-bezier(.3,.6,.6,1)";ball.style.left="calc(50% - 62px)";ball.style.bottom="106px";ball.style.transform="scale(1.15)";});
+setTimeout(()=>ball.style.opacity=0,950);}
+$("hitBtn").onclick=()=>{if(!M||M.over)return;
+if($("hitBtn").dataset.mode==="bowl"){ballInFlight=true;setHit("hit");startNeedle();animateBall();}
+else{clearInterval(needleTimer);ballInFlight=false;
+const timing=1-Math.abs(needlePos-50)/50;
+$("batsman").classList.add("swing");setTimeout(()=>$("batsman").classList.remove("swing"),350);
+const res=outcome(timing,shot,you.bat,opp.bowl);
+beep(res==="W"?180:res>=4?880:440,.18,"square",.07);
+if(res==="W")flash("OUT!","#fca5a5");else if(res===6){flash("SIX! 🎉","#86efac");crowd(true);}
+else if(res===4){flash("FOUR!","#93c5fd");crowd(true);}else if(res===0)flash("DOT BALL","#cbd5e1");
+applyBall(M.inn,res==="W"?0:res,res==="W");
+if(inningsOver(M.inn))endInnings();else setHit("bowl");}};
+function simInnings(){clearInterval(simTimer);
+simTimer=setInterval(()=>{if(!M||M.over){clearInterval(simTimer);return;}
+const res=simBall(M.inn);animateBall();
+if(res==="W")flash("WICKET!","#fca5a5");else if(res===6)flash("SIX!","#86efac");else if(res===4)flash("FOUR!","#93c5fd");
+applyBall(M.inn,res==="W"?0:res,res==="W");
+if(inningsOver(M.inn)){clearInterval(simTimer);endInnings();}},1150);}
+function endInnings(){const inn=M.inn;
+if(!M.first){M.first=inn;M.target=inn.score+1;
+const chase=inn.team===you?opp:you;
+comm(`🏁 <b>Innings break:</b> ${inn.team.name} finish on <b>${inn.score}/${inn.wickets}</b>. ${chase.name} need <b>${M.target}</b> from ${overs*6} balls to win!`,"big",`Innings break. ${inn.team.name} ${inn.score} for ${inn.wickets}. Target ${M.target}.`);
+flash("TARGET "+M.target,"#fde68a");crowd(true);
+M.inn=newInnings(chase,inn.team);render();
+if(chase===you){comm(`🏏 <b>Your chase begins!</b> ${M.inn.batters[0].name} and ${M.inn.batters[1].name} to open. Required rate: ${(M.target/overs).toFixed(2)} an over.`,"big");
+$("controlHint").textContent="Chase mode: watch the required run rate in the scorebug. Attack when you must, protect wickets early!";setHit("bowl");}
+else{$("hitBtn").disabled=true;$("hitBtn").textContent="⏳ "+opp.name.toUpperCase()+" CHASING…";
+$("controlHint").textContent="Your bowlers defend "+inn.score+". Watch the chase in the commentary!";setTimeout(simInnings,1600);}}
+else{M.over=true;const chase=M.inn,first=M.first;let title,text;
+if(chase.score>=M.target){const wl=10-chase.wickets,bl=overs*6-chase.balls;
+title=chase.team===you?"🏆 YOU WIN THE WORLD CUP MATCH!":chase.team.name+" win";
+text=`${chase.team.name} chase down ${M.target} with ${wl} wicket${wl===1?"":"s"} and ${bl} ball${bl===1?"":"s"} to spare. ${chase.team.code} ${chase.score}/${chase.wickets} beat ${first.team.code} ${first.score}/${first.wickets}.`;}
+else if(chase.score===M.target-1){title="🤝 It's a TIE!";text=`Scores level at ${first.score}! A World Cup classic.`;}
+else{const margin=M.target-1-chase.score;
+title=first.team===you?"🏆 YOU WIN THE WORLD CUP MATCH!":first.team.name+" win";
+text=`${first.team.name} defend their total and win by ${margin} run${margin===1?"":"s"}. ${first.team.code} ${first.score}/${first.wickets} beat ${chase.team.code} ${chase.score}/${chase.wickets}.`;}
+comm(`🏆 <b>${title}</b> ${text}`,"big",title+". "+text);
+flash(title.includes("YOU WIN")?"YOU WIN! 🏆":"MATCH OVER","#fde68a");crowd(true);setTimeout(()=>crowd(true),500);
+$("bannerTitle").textContent=title;$("bannerText").textContent=text;$("banner").style.display="block";
+$("hitBtn").disabled=true;$("hitBtn").textContent="🏁 MATCH FINISHED";render();
+$("banner").scrollIntoView({behavior:"smooth",block:"center"});}}
+refresh();
+</script></body></html>
